@@ -1,4 +1,4 @@
-package Advanced;
+package Intermediate;
 
 import java.util.Scanner;
 import java.util.ArrayList;
