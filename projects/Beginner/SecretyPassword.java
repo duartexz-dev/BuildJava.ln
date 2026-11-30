@@ -3,29 +3,41 @@ import java.util.Scanner;
 
 public class SecretyPassword {
 
-    public static void GeneratePassword() {
-        Random random = new Random();
-        Scanner scanner = new Scanner(System.in);
-        int[] numbers = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+    public static class GeneratePassword {
+        int QtdNumbers;
+        String password = "";
 
-        System.out.println("Ae man , qual o tamanho da senha que tu qué man:");
-        int SizePassword = scanner.nextInt();
-        String password;
+        public GeneratePassword(int QtdNumbers) {
+            Scanner scanner = new Scanner(System.in);
+            Random random = new Random();
 
-        do {
-            int selectNewNumber = random.nextInt(numbers.length);
-            password = "" += selectNewNumber;
+            int[] numbers = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
-        } while (password.length() <= SizePassword);
+            do {
+                password += numbers[random.nextInt(numbers.length)];
+            } while (password.length() < QtdNumbers);
 
-        System.out.println("" + password);
+            scanner.close();
 
-        scanner.close();
-    };
+        }
+
+        @Override
+
+        public String toString() {
+            return "Password:" + password;
+        };
+
+    }
 
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
-        GeneratePassword();
+        System.out.println("Quantos caracteris a sua senha irá ter?");
+        int qtd = scanner.nextInt();
 
+        GeneratePassword password = new GeneratePassword(qtd);
+        System.out.println(password);
+
+        scanner.close();
     }
 }
