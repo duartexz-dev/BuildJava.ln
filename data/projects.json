@@ -190,7 +190,25 @@
       "toString()",
       "Scanner"
     ],
-    "javaPath": "projects/Advanced/PizzaCenter.java",
+    "javaPath": "projects/Intermediate/PizzaCenter.java",
     "markdownPath": "projects/md/PizzaCenter.md"
+  },
+  {
+    "id": "ThinkNumber",
+    "name": "ThinkNumber",
+    "step": 13,
+    "difficulty": "Intermediate",
+    "description": "Choose a difficulty level and prepare a random-number setup for a number-guessing console game.",
+    "lesson": "Combine nested classes, constructors, arrays, Random, Scanner input, and difficulty branching.",
+    "concepts": [
+      "Nested classes",
+      "Constructors",
+      "Arrays",
+      "Random",
+      "Scanner",
+      "Branches"
+    ],
+    "javaPath": "projects/Beginner/ThinkNumber.java",
+    "markdownPath": "projects/md/ThinkNumber.md"
   }
 ]
