@@ -4,7 +4,7 @@
 
 `PizzaCenter` is a console exercise that collects a customer's name and five yes/no choices: Calabresa, Frango, Mussarela, Borda, and Molho. It creates one `Pizza` object, adds it to an `ArrayList<Pizza>`, and prints the list.
 
-The catalogue classifies this exercise as **Intermediate** because it practices object modelling, a constructor, `this`, `toString()`, and a generic `ArrayList`. The source is in `projects/Intermediate/` and uses `package Intermediate;`.
+The catalogue classifies this exercise as **Intermediate** because it practices object modelling, a constructor, `this`, `toString()`, and a generic `ArrayList`. The source remains in `projects/Intermediate/` and keeps `package Intermediate;`; folder and package names do not determine catalogue difficulty.
 
 ## 2. Learning goals
 
@@ -82,16 +82,16 @@ After the final `nextBoolean()`, the input line still contains a newline. The fi
 
 ## 7. Key Java concepts in context
 
-| Concept | Where it appears | Why it matters |
-| --- | --- | --- |
-| Static nested class | `PizzaCenter.Pizza` | Declares the order type inside the outer class. |
-| Fields | Six `Pizza` attributes | Keeps related values in one object. |
-| Constructor | `Pizza(...)` | Initializes object fields. |
-| `this` | `this.Molho = Molho` | Refers to the current object. |
-| Method overriding | `toString()` | Defines the object's printed representation. |
-| Generics | `ArrayList<Pizza>` | Restricts the collection to pizza objects. |
-| `ArrayList.add()` | `Pedidos.add(Pizza)` | Adds the new object to the list. |
-| `Scanner` | `nextBoolean()`, `nextLine()` | Reads choices and the customer's name. |
+| Concept             | Where it appears              | Why it matters                                  |
+| ------------------- | ----------------------------- | ----------------------------------------------- |
+| Static nested class | `PizzaCenter.Pizza`           | Declares the order type inside the outer class. |
+| Fields              | Six `Pizza` attributes        | Keeps related values in one object.             |
+| Constructor         | `Pizza(...)`                  | Initializes object fields.                      |
+| `this`              | `this.Molho = Molho`          | Refers to the current object.                   |
+| Method overriding   | `toString()`                  | Defines the object's printed representation.    |
+| Generics            | `ArrayList<Pizza>`            | Restricts the collection to pizza objects.      |
+| `ArrayList.add()`   | `Pedidos.add(Pizza)`          | Adds the new object to the list.                |
+| `Scanner`           | `nextBoolean()`, `nextLine()` | Reads choices and the customer's name.          |
 
 ## 8. Example execution
 
