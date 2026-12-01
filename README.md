@@ -92,7 +92,7 @@ java -cp out Calculator
 Compile and run PizzaCenter (its `main` method is inside the nested `Pizza` class):
 
 ```console
-javac -d out projects/Advanced/PizzaCenter.java
+javac -d out projects/Intermediate/PizzaCenter.java
 java -cp out 'Intermediate.PizzaCenter$Pizza'
 ```
 
