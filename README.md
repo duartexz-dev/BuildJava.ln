@@ -41,9 +41,9 @@ The 60% indicator measures catalogue progress (12 entries out of 20). It does no
 | 09 | [library](./projects/Intermediate/library.java) | ArrayList, input loop | Intermediate |
 | 10 | [CandidateManager](./projects/Intermediate/CandidateManager.java) | ArrayList, switch, do-while, indexes | Intermediate |
 | 11 | [MoviesSystem](./projects/Intermediate/MoviesSystem.java) | Nested classes, arrays, Random, toString | Intermediate |
-| 12 | [PizzaCenter](./projects/Advanced/PizzaCenter.java) | Nested class, constructor, ArrayList, toString | Intermediate |
+| 12 | [PizzaCenter](./projects/Intermediate/PizzaCenter.java) | Nested class, constructor, ArrayList, toString | Intermediate |
 
-The next nine exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
+The next eight exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
 
 ## How each exercise works
 
@@ -93,7 +93,7 @@ Compile and run PizzaCenter (its `main` method is inside the nested `Pizza` clas
 
 ```console
 javac -d out projects/Advanced/PizzaCenter.java
-java -cp out 'Advanced.PizzaCenter$Pizza'
+java -cp out 'Intermediate.PizzaCenter$Pizza'
 ```
 
 ## Run the website locally
@@ -132,9 +132,8 @@ BuildJava.ln/
 │   ├── project-data.js         # Small JSON catalogue adapter
 │   └── landing.js              # Renders cards and direct links from the catalogue
 ├── projects/
-│   ├── Beginner/               # Four introductory Java exercises
-│   ├── Intermediate/           # Seven Java sources in the Intermediate package
-│   ├── Advanced/                # PizzaCenter source; catalogue difficulty is Intermediate
+│   ├── Beginner/               # Java sources for beginner-level exercises
+│   ├── Intermediate/           # Java sources in the Intermediate package
 │   └── md/                     # One study guide per exercise
 ├── styles/
 │   └── site.css                # Landing page and project-card styles
@@ -158,7 +157,7 @@ BuildJava.ln/
 
 The website is static. It has no backend, database, frontend framework, or runtime AI dependency.
 
-Difficulty labels are based on the Java concepts demonstrated by each exercise, not on its source folder or package name. `LoginIntermediary` is catalogued as Beginner, while `PizzaCenter` remains in the `Advanced` source folder but is catalogued as Intermediate.
+Difficulty labels are based on the Java concepts demonstrated by each exercise, not on its source folder or package name. `LoginIntermediary` is catalogued as Beginner, while `PizzaCenter` is stored in the `Intermediate` package and is catalogued as Intermediate.
 
 ## Project principles
 
@@ -166,7 +165,7 @@ Difficulty labels are based on the Java concepts demonstrated by each exercise, 
 - Every registered exercise has one source file, one study guide, and one catalogue entry.
 - The README and progress graphic reflect the real catalogue, not hypothetical projects.
 - Explanations follow the actual implementation, including its limitations.
-- The remaining nine exercises will be added as they are developed.
+- The remaining eight exercises will be added as they are developed.
 
 ## License
 

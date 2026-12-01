@@ -4,7 +4,7 @@
 
 `PizzaCenter` is a console exercise that collects a customer's name and five yes/no choices: Calabresa, Frango, Mussarela, Borda, and Molho. It creates one `Pizza` object, adds it to an `ArrayList<Pizza>`, and prints the list.
 
-The catalogue classifies this exercise as **Intermediate** because it practices object modelling, a constructor, `this`, `toString()`, and a generic `ArrayList`. The source remains in `projects/Advanced/` and keeps `package Advanced;`; folder and package names do not determine catalogue difficulty.
+The catalogue classifies this exercise as **Intermediate** because it practices object modelling, a constructor, `this`, `toString()`, and a generic `ArrayList`. The source remains in `projects/Intermediate/` and keeps `package Intermediate;`; folder and package names do not determine catalogue difficulty.
 
 ## 2. Learning goals
 
@@ -21,11 +21,11 @@ You should know variables, `String`, boolean values, console input/output, and b
 
 ## 4. Project and file structure
 
-The source is [`PizzaCenter.java`](../Advanced/PizzaCenter.java), in the `Advanced` package. The outer public class is `PizzaCenter`; it contains the public static nested class `Pizza`.
+The source is [`PizzaCenter.java`](../Intermediate/PizzaCenter.java), in the `Intermediate` package. The outer public class is `PizzaCenter`; it contains the public static nested class `Pizza`.
 
 `Pizza` declares five `Boolean` fields (`Molho`, `Borda`, `Mussarela`, `Calabresa`, and `Frango`) and one `String` field (`Name`). Its constructor receives those values, and the class overrides `toString()`.
 
-The `main` method is declared **inside the nested `Pizza` class**, not directly in `PizzaCenter`. The launch class is therefore `Advanced.PizzaCenter$Pizza`, not `Advanced.PizzaCenter`.
+The `main` method is declared **inside the nested `Pizza` class**, not directly in `PizzaCenter`. The launch class is therefore `Intermediate.PizzaCenter$Pizza`, not `Intermediate.PizzaCenter`.
 
 ## 5. Program execution
 
@@ -44,7 +44,7 @@ The current execution creates one order. The list can hold several `Pizza` objec
 
 ### 6.1 Package and imports
 
-`package Advanced;` places the classes in the `Advanced` package. `Scanner` reads console input, and `ArrayList` provides a resizable collection.
+`package Intermediate;` places the classes in the `Intermediate` package. `Scanner` reads console input, and `ArrayList` provides a resizable collection.
 
 ### 6.2 Outer and nested classes
 
@@ -114,7 +114,7 @@ The values depend on the answers. `Molho` is not shown because the current `toSt
 - Answers must be boolean tokens (`true` or `false`); other text is not accepted by `nextBoolean()`.
 - The two `nextLine()` calls after the boolean inputs have different purposes: one consumes the pending line break, and the other reads the name.
 - The source does not calculate a price, save orders, or provide a menu for editing an order.
-- `main` belongs to the nested `Pizza` class. Launching `Advanced.PizzaCenter` directly will not find that method.
+- `main` belongs to the nested `Pizza` class. Launching `Intermediate.PizzaCenter` directly will not find that method.
 
 ## 10. Practice and extensions
 
@@ -130,4 +130,4 @@ These are practice ideas, not features of the current source.
 
 `PizzaCenter` practices a static nested class, object fields, a constructor, `this`, `toString()`, `Scanner`, and `ArrayList<Pizza>`. Its flow is to collect choices, construct one pizza object, store it in a list, and print that list.
 
-Source: [`PizzaCenter.java`](../Advanced/PizzaCenter.java).
+Source: [`PizzaCenter.java`](../Intermediate/PizzaCenter.java).
