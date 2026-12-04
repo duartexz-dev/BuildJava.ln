@@ -1,32 +1,32 @@
 # BuildJava.ln
 
 ![Java](https://img.shields.io/badge/Java-learning%20repository-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Exercises](https://img.shields.io/badge/exercises-13%2F20-315B48?style=flat-square)
+![Exercises](https://img.shields.io/badge/exercises-14%2F20-315B48?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
 **A personal Java learning journey built around 20 practical exercises, original code, and detailed study guides.**
 
 [Open the website](https://duartexz-dev.github.io/BuildJava.ln/) · [GitHub](https://github.com/duartexz-dev) · [Instagram](https://www.instagram.com/duarteeo.dev/) · [YouTube](https://www.youtube.com/@duarteeo-dev)
 
-![BuildJava.ln progress: 13 of 20 Java exercises currently catalogued (65%)](./assets/progress.svg)
+![BuildJava.ln progress: 14 of 20 Java exercises currently catalogued (70%)](./assets/progress.svg)
 
 ## The idea
 
 BuildJava.ln was created to turn learning Java into a practical, visible process. Instead of keeping notes disconnected from code or following tutorials without building anything, the repository brings each exercise, its original Java implementation, and its explanation together.
 
-The goal is to develop **20 Java exercises**, gradually moving from language fundamentals toward object-oriented programming, collections, and small console applications. The repository currently contains **13 exercises**. The other **7 are still ahead** and will be added as the learning journey progresses.
+The goal is to develop **20 Java exercises**, gradually moving from language fundamentals toward object-oriented programming, collections, and small console applications. The repository currently contains **14 exercises**. The other **6 are still ahead** and will be added as the learning journey progresses.
 
 This is a learning record, not a collection of finished or production-ready applications. The code is allowed to show the stage at which it was written, and each guide explains the implementation that actually exists.
 
 ## Progress
 
-- **13 exercises currently catalogued**
-- **7 more exercises planned**
+- **14 exercises currently catalogued**
+- **6 more exercises planned**
 - **20 exercises in the overall learning goal**
 
-The 65% indicator measures catalogue progress (13 entries out of 20). It does not claim that every exercise is mastered or that the project is finished.
+The 70% indicator measures catalogue progress (14 entries out of 20). It does not claim that every exercise is mastered or that the project is finished.
 
-## The 13 current exercises
+## The 14 current exercises
 
 | # | Exercise | Main concepts | Level |
 | --- | --- | --- | --- |
@@ -42,8 +42,10 @@ The 65% indicator measures catalogue progress (13 entries out of 20). It does no
 | 10 | [CandidateManager](./projects/Intermediate/CandidateManager.java) | ArrayList, switch, do-while, indexes | Intermediate |
 | 11 | [MoviesSystem](./projects/Intermediate/MoviesSystem.java) | Nested classes, arrays, Random, toString | Intermediate |
 | 12 | [PizzaCenter](./projects/Intermediate/PizzaCenter.java) | Nested class, constructor, ArrayList, toString | Intermediate |
+| 13 | [ThinkNumber](./projects/Beginner/ThinkNumber.java) | Nested class, arrays, Random, Scanner | Intermediate |
+| 14 | [SecretyPassword](./projects/Beginner/SecretyPassword.java) | Nested class, constructor, arrays, Random, do-while | Intermediate |
 
-The next eight exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
+The next six exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
 
 ## How each exercise works
 
@@ -96,6 +98,13 @@ javac -d out projects/Intermediate/PizzaCenter.java
 java -cp out 'Intermediate.PizzaCenter$Pizza'
 ```
 
+Compile and run SecretyPassword:
+
+```console
+javac -d out projects/Beginner/SecretyPassword.java
+java -cp out SecretyPassword
+```
+
 ## Run the website locally
 
 Use the VS Code Live Server extension or another local static HTTP server from the repository root. Opening `index.html` directly may prevent the browser from loading the JavaScript modules correctly.
@@ -125,7 +134,7 @@ BuildJava.ln/
 │   └── workflows/
 │       └── pages.yml           # Node checks, Java compilation, and deployment
 ├── assets/
-│   └── progress.svg            # README progress bar (13 of 20)
+│   └── progress.svg            # README progress bar (14 of 20)
 ├── data/
 │   └── projects.json           # Canonical project catalogue
 ├── js/
@@ -165,7 +174,7 @@ Difficulty labels are based on the Java concepts demonstrated by each exercise, 
 - Every registered exercise has one source file, one study guide, and one catalogue entry.
 - The README and progress graphic reflect the real catalogue, not hypothetical projects.
 - Explanations follow the actual implementation, including its limitations.
-- The remaining eight exercises will be added as they are developed.
+- The remaining six exercises will be added as they are developed.
 
 ## License
 

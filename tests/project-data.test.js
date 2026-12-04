@@ -1,11 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import { projects } from "../js/project-data.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+function collectFiles(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const absolutePath = resolve(directory, entry.name);
+    return entry.isDirectory() ? collectFiles(absolutePath) : [absolutePath];
+  });
+}
+
+function repositoryPath(absolutePath) {
+  return relative(root, absolutePath).split(String.fromCharCode(92)).join("/");
+}
+
 
 test("the project catalogue has unique IDs and a continuous sequence", () => {
   assert.ok(projects.length > 0);
@@ -80,4 +92,46 @@ test("the README progress graphic matches the current catalogue size", () => {
   assert.ok(svg.includes(`width="${filledWidth}"`));
   assert.ok(svg.includes(`${projects.length} current Java exercises`));
   assert.ok(svg.includes(`Learning roadmap target: ${target}`));
+});
+
+
+test("every Java source has exactly one catalogue entry and one study guide", () => {
+  const sourceFiles = collectFiles(resolve(root, "projects"))
+    .filter((file) => file.endsWith(".java"))
+    .map(repositoryPath)
+    .sort();
+  const guideFiles = collectFiles(resolve(root, "projects", "md"))
+    .filter((file) => file.endsWith(".md"))
+    .map(repositoryPath)
+    .sort();
+  const catalogueSources = projects.map((project) => project.javaPath).sort();
+  const catalogueGuides = projects.map((project) => project.markdownPath).sort();
+
+  assert.deepEqual(
+    catalogueSources,
+    sourceFiles,
+    "Every Java source under projects/ must have exactly one catalogue entry."
+  );
+  assert.deepEqual(
+    catalogueGuides,
+    guideFiles,
+    "Every Java source must have exactly one study guide, with no orphan guide."
+  );
+});
+
+test("the README table lists every catalogued exercise", () => {
+  const readme = readFileSync(resolve(root, "README.md"), "utf8");
+  const heading = "## The " + projects.length + " current exercises";
+  const headingIndex = readme.indexOf(heading);
+  assert.ok(headingIndex >= 0, "README heading must match the catalogue size.");
+  const endIndex = readme.indexOf("## How each exercise works", headingIndex);
+  assert.ok(endIndex > headingIndex, "README exercise table must have a closing section.");
+  const table = readme.slice(headingIndex, endIndex);
+
+  for (const project of projects) {
+    assert.ok(
+      table.includes("[" + project.name + "]("),
+      project.name + " is missing from the README exercise table."
+    );
+  }
 });
