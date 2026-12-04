@@ -210,5 +210,24 @@
     ],
     "javaPath": "projects/Beginner/ThinkNumber.java",
     "markdownPath": "projects/md/ThinkNumber.md"
+  },
+  {
+    "id": "SecretyPassword",
+    "name": "SecretyPassword",
+    "step": 14,
+    "difficulty": "Intermediate",
+    "description": "Generate a password-like string by appending random values from a fixed integer array until the requested length is reached or exceeded.",
+    "lesson": "Practice nested static classes, constructor parameters, array indexing, Random, do-while repetition, and toString().",
+    "concepts": [
+      "Nested classes",
+      "Constructors",
+      "Arrays",
+      "Random",
+      "do-while",
+      "Scanner",
+      "toString()"
+    ],
+    "javaPath": "projects/Beginner/SecretyPassword.java",
+    "markdownPath": "projects/md/SecretyPassword.md"
   }
 ]

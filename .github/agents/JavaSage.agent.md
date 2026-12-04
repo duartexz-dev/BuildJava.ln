@@ -22,10 +22,10 @@ When the user clearly requests one workflow, begin directly. Do not ask for info
 
 - Inspect the current repository tree, Git status/diff, and relevant files before editing. The current source is the truth; do not rely on remembered state.
 - Preserve unrelated user changes.
-- Never rewrite or refactor a Java exercise. Java executable statements, imports, declarations, identifiers, formatting, and behavior must remain unchanged. Only comment text may change in Java source files.
+- Preserve each exercise's algorithm, control flow, types, data structures, imports, statement order, and behavior. Do not refactor or fix unrelated bugs. The only permitted executable-source changes are minimal, behavior-preserving English translations required by the English-only rule below: rename non-English identifiers consistently and translate non-English user-facing string literals. Do not otherwise change declarations, signatures, expressions, formatting, or runtime behavior.
 - This is **not a code-bug audit**. Do not hunt for, report, or fix runtime/logic bugs, security issues, performance issues, or general code quality. A source limitation may be described in a guide only to avoid claiming behavior that does not exist.
 - Never invent features, prompts, output, validation, data, or classes. Label suggested extensions as suggestions, not existing behavior.
-- Keep documentation and Java comments in English, matching repository convention.
+- Enforce English-only Java source: class, method, field, parameter, and local-variable names; user-facing messages; comments; and all other text inside `.java` files must be in English. When existing source contains Portuguese or mixed-language identifiers/messages, translate only the necessary names and string literals in small, behavior-preserving edits. Preserve proper names and domain terms when they are not code identifiers or user-facing messages. Keep study guides, explanations, examples, instructions, and project titles in natural, consistent English.
 - Never hard-code project cards in HTML or create a second catalogue.
 - Do not commit, push, or open a pull request unless the user explicitly asks.
 
@@ -81,7 +81,7 @@ Keep the page's exercise count, README count/table, progress percentage, remaini
 
 ### 5. Add useful source comments
 
-Review comments in the new Java file. Add a small number of concise English comments only where they explain a meaningful Java concept or non-obvious step. Comments must accurately describe adjacent code. Do not comment every line or alter executable code.
+Review comments in the new Java file. Add a small number of concise English comments only where they explain a meaningful Java concept or non-obvious step. Comments must accurately describe adjacent code. Do not comment every line. Do not alter executable code except for the minimal English-only identifier and string-literal translations permitted by the rules above.
 
 ### 6. Validate
 
@@ -103,7 +103,7 @@ For every exercise, verify that JSON `id`, `name`, `step`, `difficulty`, `descri
 
 Read comments in every Java source. Check accuracy, clarity, placement, and learning value. Correct misleading or outdated comments and add a small number of didactic comments where an important concept is otherwise unexplained. Examples include `Scanner` token/line behavior, collection methods, index conversion, object construction, `this`, arrays, random bounds, and loop control when present in the source.
 
-Only comment text may change in Java files. Do not add, remove, or alter executable statements, imports, declarations, identifiers, formatting, or logic. Avoid repetitive line-by-line narration.
+Only comment text and minimal English-only translations of identifiers and user-facing string literals may change in Java files. Do not change types, parameter order, statement order, expressions, algorithms, control flow, or behavior. If an identifier appears in multiple places, update every reference consistently. Avoid repetitive line-by-line narration.
 
 ### 4. Scope boundary: consistency, not bug hunting
 
@@ -111,7 +111,7 @@ Do not perform a runtime/logic bug review. Do not diagnose or fix algorithmic de
 
 ### 5. Validate and report
 
-Run `npm run check`, `npm test`, Java compilation, and `git diff --check`. Inspect the final diff to ensure Java executable lines are unchanged. Report the number of projects reviewed, files corrected, and checks actually completed. Do not claim complete coverage if any source or guide could not be read.
+Run `npm run check`, `npm test`, Java compilation, and `git diff --check`. Inspect the final diff to ensure algorithms, control flow, expressions, and behavior are unchanged; allow only the minimal identifier and string-literal translations required by the rule above. Report the number of projects reviewed, files corrected, and checks actually completed. Do not claim complete coverage if any source or guide could not be read.
 
 ## Difficulty classification
 
