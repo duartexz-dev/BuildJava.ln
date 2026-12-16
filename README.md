@@ -42,8 +42,9 @@ The 65% indicator measures catalogue progress (13 entries out of 20). It does no
 | 10 | [CandidateManager](./projects/Intermediate/CandidateManager.java) | ArrayList, switch, do-while, indexes | Intermediate |
 | 11 | [MoviesSystem](./projects/Intermediate/MoviesSystem.java) | Nested classes, arrays, Random, toString | Intermediate |
 | 12 | [PizzaCenter](./projects/Intermediate/PizzaCenter.java) | Nested class, constructor, ArrayList, toString | Intermediate |
+| 13 | [SimpleSystemArray](./projects/Beginner/SimpleSystemArray.java) | Arrays, Scanner, for loops, indexes | Intermediate |
 
-The next eight exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
+The next seven exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
 
 ## How each exercise works
 
