@@ -115,7 +115,7 @@ npm run check
 npm test
 ```
 
-The GitHub Actions workflow also compiles the Java exercises and runs smoke tests for selected CandidateManager and Vehicle behaviors. The checks protect catalogue integrity, guide structure, source links, the README progress count, and selected program behavior; they are not a substitute for comprehensive tests of every Java method.
+The GitHub Actions workflow also compiles the Java exercises and runs smoke tests for selected CandidateManager and Vehicle behaviors. The checks protect catalogue integrity, guide structure, source links, English-language consistency in the audited Java sources, the README progress count, and selected program behavior; they are not a substitute for comprehensive tests of every Java method.
 
 ## Repository structure
 
@@ -140,6 +140,7 @@ BuildJava.ln/
 ├── styles/
 │   └── site.css                # Landing page and project-card styles
 ├── tests/
+│   ├── java-language.test.js   # English-language and source-reference checks
 │   ├── project-data.test.js    # Catalogue and project-index checks
 │   └── study-content.test.js   # Guide structure and direct-link checks
 ├── index.html
