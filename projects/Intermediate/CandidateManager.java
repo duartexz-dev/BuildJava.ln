@@ -83,7 +83,7 @@ public class CandidateManager {
                     int candidateNumber = scanner.nextInt();
 
                     if (candidateNumber > candidates.size()) {
-                        System.out.println("You choose a inválid number .");
+                        System.out.println("You selected an invalid number.");
 
                         System.out.println("Would you like to choose another option? Enter true or false:");
                         shouldContinue = scanner.nextBoolean();

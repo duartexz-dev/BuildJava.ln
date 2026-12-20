@@ -34,7 +34,7 @@ You should understand variables, constructors, and loops. A **class** describes 
 4. Its fields store a name, favorite language, and project list. They have package-private access because no access modifier is written. `FavoriteLanguage` uses an uppercase initial, which is not the usual Java field naming style.
 5. The constructor accepts a name and a favorite language. It assigns them with `this.name` and `this.FavoriteLanguage`, where `this` refers to the object being initialized. It also creates an empty `ArrayList<String>` for projects.
 6. `main` creates a scanner and reads the name and favorite language with `nextLine()`, so both can contain spaces.
-7. The `respost` variable stores the yes/no answer as a `String`, not a `boolean`. `equalsIgnoreCase("true")` compares the text without distinguishing uppercase and lowercase.
+7. The `hasMoreProjects` variable stores the yes/no answer as a `String`, not a `boolean`. `equalsIgnoreCase("true")` compares the text without distinguishing uppercase and lowercase.
 8. `new developerProfile(name, favoriteLanguage)` creates the profile. While the answer is `"true"`, the program reads one project name, appends it with `profile.projects.add(nameProject)`, then reads the next answer.
 9. Any answer other than a case-insensitive `"true"` stops the loop. There is no separate check that the answer was exactly `false`.
 10. The semicolon immediately after the while block is an empty statement and has no effect.
@@ -53,15 +53,15 @@ You should understand variables, constructors, and loops. A **class** describes 
 ## 8. Example execution
 
 ```text
-Hello user , enter your name:
+Hello, user. Enter your name:
 Maya Chen
-Now enter your favorite programming laguage
+Now enter your favorite programming language:
 Java
-if you have a project , write true , but you no have write false:
+Do you have a project? Enter true or false:
 true
-So , say a your project name :
+Enter your project name:
 Study Planner
-if you have another project , write true , but you no have write false:
+Do you have another project? Enter true or false:
 false
 
 ================================
@@ -73,7 +73,7 @@ Projects[1]:
 Favorite Language : Java
 ```
 
-The program's prompts contain spelling and grammar choices shown as written in the source.
+The prompts shown here match the current source.
 
 ## 9. Limitations and common mistakes
 

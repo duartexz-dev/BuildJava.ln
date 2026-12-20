@@ -43,7 +43,7 @@ The 70% indicator measures catalogue progress (14 entries out of 20). It does no
 | 11 | [MoviesSystem](./projects/Intermediate/MoviesSystem.java) | Nested classes, arrays, Random, toString | Intermediate |
 | 12 | [PizzaCenter](./projects/Intermediate/PizzaCenter.java) | Nested class, constructor, ArrayList, toString | Intermediate |
 | 13 | [SimpleSystemArray](./projects/Beginner/SimpleSystemArray.java) | Arrays, Scanner, for loops, indexes | Beginner |
-| 14 | [MarketEstoque](./projects/Beginner/MarketEstoque.java) | int array, loops, search, Scanner | Beginner |
+| 14 | [MarketInventory](./projects/Beginner/MarketInventory.java) | int array, loops, search, Scanner | Beginner |
 
 The next six exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
 

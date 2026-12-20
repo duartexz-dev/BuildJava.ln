@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-`PizzaCenter` is a console exercise that collects a customer's name and five yes/no choices: Calabresa, Frango, Mussarela, Borda, and Molho. It creates one `Pizza` object, adds it to an `ArrayList<Pizza>`, and prints the list.
+`PizzaCenter` is a console exercise that collects a customer's name and five yes/no choices: Brazilian sausage (calabresa), chicken, mozzarella, crust, and sauce. It creates one `Pizza` object, adds it to an `ArrayList<Pizza>`, and prints the list.
 
 The catalogue classifies this exercise as **Intermediate** because it practices object modelling, a constructor, `this`, `toString()`, and a generic `ArrayList`. The source remains in `projects/Intermediate/` and keeps `package Intermediate;`; folder and package names do not determine catalogue difficulty.
 
@@ -23,19 +23,19 @@ You should know variables, `String`, boolean values, console input/output, and b
 
 The source is [`PizzaCenter.java`](../Intermediate/PizzaCenter.java), in the `Intermediate` package. The outer public class is `PizzaCenter`; it contains the public static nested class `Pizza`.
 
-`Pizza` declares five `Boolean` fields (`Molho`, `Borda`, `Mussarela`, `Calabresa`, and `Frango`) and one `String` field (`Name`). Its constructor receives those values, and the class overrides `toString()`.
+`Pizza` declares five `Boolean` fields (`sauce`, `crust`, `mozzarella`, `hasBrazilianSausage`, and `chicken`) and one `String` field (`customerName`). Its constructor receives those values, and the class overrides `toString()`.
 
 The `main` method is declared **inside the nested `Pizza` class**, not directly in `PizzaCenter`. The launch class is therefore `Intermediate.PizzaCenter$Pizza`, not `Intermediate.PizzaCenter`.
 
 ## 5. Program execution
 
 1. Java starts the `main` method inside `PizzaCenter.Pizza`.
-2. The program creates a `Scanner` and an empty `ArrayList<Pizza>` named `Pedidos`.
-3. It prints a welcome banner and asks about Calabresa, Frango, Mussarela, Borda, and Molho. Each answer is read with `nextBoolean()`.
+2. The program creates a `Scanner` and an empty `ArrayList<Pizza>` named `orders`.
+3. It prints a welcome banner and asks about Brazilian sausage (calabresa), chicken, mozzarella, crust, and sauce. Each answer is read with `nextBoolean()`.
 4. It asks for the customer's name. The first `nextLine()` consumes the line break left by the final `nextBoolean()`; the next reads the name.
-5. `new Pizza(...)` creates the object. Arguments are passed in this order: Molho, Borda, Mussarela, Frango, Name, and Calabresa.
-6. `Pedidos.add(Pizza)` stores the object in the list.
-7. `System.out.println(Pedidos)` prints the collection, using the stored object's `toString()`.
+5. `new Pizza(...)` creates the object. Arguments are passed in this order: sauce, crust, mozzarella, chicken, customerName, and hasBrazilianSausage.
+6. `orders.add(pizzaOrder)` stores the object in the list.
+7. `System.out.println(orders)` prints the collection, using the stored object's `toString()`.
 8. The scanner is closed.
 
 The current execution creates one order. The list can hold several `Pizza` objects, but the program does not repeat the ordering process.
@@ -52,21 +52,21 @@ The current execution creates one order. The list can hold several `Pizza` objec
 
 ### 6.3 Pizza fields
 
-The five `Boolean` fields represent the topping and crust choices. `Name` stores the customer's name. `Boolean` is the wrapper type for boolean values; the source uses it instead of primitive `boolean`.
+The five `Boolean` fields represent the topping and crust choices. `customerName` stores the customer's name. `Boolean` is the wrapper type for boolean values; the source uses it instead of primitive `boolean`.
 
 ### 6.4 Constructor and `this`
 
-The `Pizza(...)` constructor receives all six values and assigns them to the matching fields. For example, `this.Molho = Molho;` assigns the parameter value to the field belonging to the new object. `this` distinguishes the field from a parameter with the same name.
+The `Pizza(...)` constructor receives all six values and assigns them to the matching fields. For example, `this.sauce = sauce;` assigns the parameter value to the field belonging to the new object. `this` distinguishes the field from a parameter with the same name.
 
 ### 6.5 The `toString()` method
 
-`@Override` marks `toString()` as an implementation of the method inherited from `Object`. It returns a string containing `Name`, `Frango`, `Calabresa`, `Mussarela`, and `Borda`, with line breaks.
+`@Override` marks `toString()` as an implementation of the method inherited from `Object`. It returns a string containing `customerName`, `chicken`, `hasBrazilianSausage`, `mozzarella`, and `crust`, with line breaks.
 
-Although `Molho` is stored in the object, the current `toString()` does not include it in the returned text.
+Although `sauce` is stored in the object, the current `toString()` does not include it in the returned text.
 
 ### 6.6 Starting the program and creating the list
 
-The static `main` method is nested inside `Pizza`. It creates `Scanner scanner = new Scanner(System.in)` and `ArrayList<Pizza> Pedidos = new ArrayList<>()`. The generic type `<Pizza>` means the list stores `Pizza` objects.
+The static `main` method is nested inside `Pizza`. It creates `Scanner scanner = new Scanner(System.in)` and `ArrayList<Pizza> orders = new ArrayList<>()`. The generic type `<Pizza>` means the list stores `Pizza` objects.
 
 ### 6.7 Reading the choices
 
@@ -78,7 +78,7 @@ After the final `nextBoolean()`, the input line still contains a newline. The fi
 
 ### 6.9 Creating and printing the order
 
-`new Pizza(...)` constructs an object from the six values. `Pedidos.add(Pizza)` appends it to the collection. Printing `Pedidos` uses the string representation of the collection, including the object's overridden `toString()`.
+`new Pizza(...)` constructs an object from the six values. `orders.add(pizzaOrder)` appends it to the collection. Printing `orders` uses the string representation of the collection, including the object's overridden `toString()`.
 
 ## 7. Key Java concepts in context
 
@@ -87,30 +87,30 @@ After the final `nextBoolean()`, the input line still contains a newline. The fi
 | Static nested class | `PizzaCenter.Pizza`           | Declares the order type inside the outer class. |
 | Fields              | Six `Pizza` attributes        | Keeps related values in one object.             |
 | Constructor         | `Pizza(...)`                  | Initializes object fields.                      |
-| `this`              | `this.Molho = Molho`          | Refers to the current object.                   |
+| `this`              | `this.sauce = sauce`          | Refers to the current object.                   |
 | Method overriding   | `toString()`                  | Defines the object's printed representation.    |
 | Generics            | `ArrayList<Pizza>`            | Restricts the collection to pizza objects.      |
-| `ArrayList.add()`   | `Pedidos.add(Pizza)`          | Adds the new object to the list.                |
+| `ArrayList.add()`   | `orders.add(pizzaOrder)`          | Adds the new object to the list.                |
 | `Scanner`           | `nextBoolean()`, `nextLine()` | Reads choices and the customer's name.          |
 
 ## 8. Example execution
 
-A customer could answer `true` for Calabresa and Mussarela, `false` for the other choices, and enter `Alex`. The list is printed in this general format:
+A customer could answer `true` for Calabresa and mozzarella, `false` for the other choices, and enter `Alex`. The list is printed in this general format:
 
 ```text
-[Name:Alex
- Frango:false
+[Customer: Alex
+ Chicken:false
  Calabresa:true
- Mussarela:true
- Borda:false]
+ Mozzarella:true
+ Crust:false]
 ```
 
-The values depend on the answers. `Molho` is not shown because the current `toString()` does not include it.
+The values depend on the answers. `sauce` is not shown because the current `toString()` does not include it.
 
 ## 9. Limitations and common mistakes
 
 - Only one pizza is created per execution, even though the program uses an `ArrayList`.
-- `Molho` is read and stored but omitted from `toString()`.
+- `sauce` is read and stored but omitted from `toString()`.
 - Answers must be boolean tokens (`true` or `false`); other text is not accepted by `nextBoolean()`.
 - The two `nextLine()` calls after the boolean inputs have different purposes: one consumes the pending line break, and the other reads the name.
 - The source does not calculate a price, save orders, or provide a menu for editing an order.
@@ -118,8 +118,8 @@ The values depend on the answers. `Molho` is not shown because the current `toSt
 
 ## 10. Practice and extensions
 
-1. Include `Molho` in the string returned by `toString()`.
-2. Allow multiple pizza orders and add each object to `Pedidos`.
+1. Include `sauce` in the string returned by `toString()`.
+2. Allow multiple pizza orders and add each object to `orders`.
 3. Move the input flow into a method that returns a `Pizza`.
 4. Add a method that displays a readable order summary.
 5. Introduce a price field and calculate totals after defining pricing rules.

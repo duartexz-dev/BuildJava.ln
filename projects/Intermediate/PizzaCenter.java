@@ -7,30 +7,30 @@ public class PizzaCenter {
 
     public static class Pizza {
 
-        Boolean Molho;
-        Boolean Borda;
-        Boolean Mussarela;
-        Boolean Calabresa;
-        Boolean Frango;
-        String Name;
+        Boolean sauce;
+        Boolean crust;
+        Boolean mozzarella;
+        Boolean hasBrazilianSausage;
+        Boolean chicken;
+        String customerName;
 
-        public Pizza(Boolean Molho, Boolean Borda, Boolean Mussarela, Boolean Frango, String Name,
-                Boolean Calabresa) {
-            this.Molho = Molho;
-            this.Borda = Borda;
-            this.Mussarela = Mussarela;
-            this.Calabresa = Calabresa;
-            this.Frango = Frango;
-            this.Name = Name;
+        public Pizza(Boolean sauce, Boolean crust, Boolean mozzarella, Boolean chicken, String customerName,
+                Boolean hasBrazilianSausage) {
+            this.sauce = sauce;
+            this.crust = crust;
+            this.mozzarella = mozzarella;
+            this.hasBrazilianSausage = hasBrazilianSausage;
+            this.chicken = chicken;
+            this.customerName = customerName;
         }
 
         @Override
         public String toString() {
-            return "Name:" + Name +
-                    "\n Frango:" + Frango +
-                    "\n Calabresa:" + Calabresa +
-                    "\n Mussarela:" + Mussarela +
-                    "\n Borda:" + Borda;
+            return "Customer: " + customerName +
+                    "\n Chicken:" + chicken +
+                    "\n Calabresa:" + hasBrazilianSausage +
+                    "\n Mozzarella:" + mozzarella +
+                    "\n Crust:" + crust;
 
         }
 
@@ -39,39 +39,39 @@ public class PizzaCenter {
             Scanner scanner = new Scanner(System.in);
 
             // This generic list stores Pizza objects; this run adds one order.
-            ArrayList<Pizza> Pedidos = new ArrayList<>();
+            ArrayList<Pizza> orders = new ArrayList<>();
 
             System.out.println("x-------------------------x");
             System.out.println("| Welcome to Pizza Center |");
-            System.out.println("| Say true if you want or |");
-            System.out.println("| Say false if you don´t  |");
-            System.out.println("| wanna this.             |");
+            System.out.println("| Enter true to include  |");
+            System.out.println("| Enter false to skip    |");
+            System.out.println("| each option below.     |");
             System.out.println("x-------------------------x");
 
-            System.out.println("You wanna Calabresa?");
-            Boolean CalabresaOnPizza = scanner.nextBoolean();
-            System.out.println("You wanna Frango?");
-            Boolean FrangoOnPizza = scanner.nextBoolean();
-            System.out.println("You wanna Mussarela?");
-            Boolean MussarelaOnPizza = scanner.nextBoolean();
-            System.out.println("You wanna Borda?");
-            Boolean BordaOnPizza = scanner.nextBoolean();
-            System.out.println("You wanna Molho?");
-            Boolean MolhoOnPizza = scanner.nextBoolean();
-            System.out.println("And Whats your name?");
-            String Name = scanner.nextLine();
+            System.out.println("Would you like Brazilian sausage (calabresa)?");
+            Boolean hasBrazilianSausage = scanner.nextBoolean();
+            System.out.println("Would you like chicken?");
+            Boolean chicken = scanner.nextBoolean();
+            System.out.println("Would you like mozzarella?");
+            Boolean mozzarella = scanner.nextBoolean();
+            System.out.println("Would you like a stuffed crust?");
+            Boolean crust = scanner.nextBoolean();
+            System.out.println("Would you like sauce?");
+            Boolean sauce = scanner.nextBoolean();
+            System.out.println("What's your name?");
+            String customerName = scanner.nextLine();
             scanner.nextLine();
-            Pizza Pizza = new Pizza(
-                    MolhoOnPizza,
-                    BordaOnPizza,
-                    MussarelaOnPizza,
-                    FrangoOnPizza,
-                    Name,
-                    CalabresaOnPizza);
+            Pizza pizzaOrder = new Pizza(
+                    sauce,
+                    crust,
+                    mozzarella,
+                    chicken,
+                    customerName,
+                    hasBrazilianSausage);
 
-            Pedidos.add(Pizza);
+            orders.add(pizzaOrder);
 
-            System.out.println(Pedidos);
+            System.out.println(orders);
             scanner.close();
 
         }
