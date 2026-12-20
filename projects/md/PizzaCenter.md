@@ -32,7 +32,7 @@ The `main` method is declared **inside the nested `Pizza` class**, not directly 
 1. Java starts the `main` method inside `PizzaCenter.Pizza`.
 2. The program creates a `Scanner` and an empty `ArrayList<Pizza>` named `orders`.
 3. It prints a welcome banner and asks about Brazilian sausage (calabresa), chicken, mozzarella, crust, and sauce. Each answer is read with `nextBoolean()`.
-4. It asks for the customer's name. The first `nextLine()` consumes the line break left by the final `nextBoolean()`; the next reads the name.
+4. It asks for the customer's name. In the current source, the first `nextLine()` is assigned to `customerName` and reads the empty remainder of the last boolean input line. The following `nextLine()` reads and discards the typed name, so the printed customer name remains empty.
 5. `new Pizza(...)` creates the object. Arguments are passed in this order: sauce, crust, mozzarella, chicken, customerName, and hasBrazilianSausage.
 6. `orders.add(pizzaOrder)` stores the object in the list.
 7. `System.out.println(orders)` prints the collection, using the stored object's `toString()`.
@@ -74,7 +74,7 @@ Each topping question is followed by `scanner.nextBoolean()`, which reads the to
 
 ### 6.8 Reading the name
 
-After the final `nextBoolean()`, the input line still contains a newline. The first `nextLine()` consumes the remainder of that line; the second reads the customer's name.
+After the final `nextBoolean()`, the input line still contains a newline. The source assigns the first `nextLine()` result to `customerName`, so the field receives an empty string. The following `nextLine()` reads the customer's typed name but discards it. This preserves the current source behavior; it does not populate `customerName`.
 
 ### 6.9 Creating and printing the order
 
@@ -95,10 +95,10 @@ After the final `nextBoolean()`, the input line still contains a newline. The fi
 
 ## 8. Example execution
 
-A customer could answer `true` for Calabresa and mozzarella, `false` for the other choices, and enter `Alex`. The list is printed in this general format:
+A customer could answer `true` for Calabresa and mozzarella, `false` for the other choices, and type `Alex`. Because of the current input order described above, the printed customer name is empty:
 
 ```text
-[Customer: Alex
+[Customer: 
  Chicken:false
  Calabresa:true
  Mozzarella:true
@@ -110,6 +110,7 @@ The values depend on the answers. `sauce` is not shown because the current `toSt
 ## 9. Limitations and common mistakes
 
 - Only one pizza is created per execution, even though the program uses an `ArrayList`.
+- The current order of the two `nextLine()` calls leaves `customerName` empty and discards the typed name.
 - `sauce` is read and stored but omitted from `toString()`.
 - Answers must be boolean tokens (`true` or `false`); other text is not accepted by `nextBoolean()`.
 - The two `nextLine()` calls after the boolean inputs have different purposes: one consumes the pending line break, and the other reads the name.
@@ -118,7 +119,8 @@ The values depend on the answers. `sauce` is not shown because the current `toSt
 
 ## 10. Practice and extensions
 
-1. Include `sauce` in the string returned by `toString()`.
+1. Swap the two `nextLine()` calls so the typed name is stored in `customerName`.
+2. Include `sauce` in the string returned by `toString()`.
 2. Allow multiple pizza orders and add each object to `orders`.
 3. Move the input flow into a method that returns a `Pizza`.
 4. Add a method that displays a readable order summary.
