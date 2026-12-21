@@ -121,10 +121,10 @@ The values depend on the answers. `sauce` is not shown because the current `toSt
 
 1. Swap the two `nextLine()` calls so the typed name is stored in `customerName`.
 2. Include `sauce` in the string returned by `toString()`.
-2. Allow multiple pizza orders and add each object to `orders`.
-3. Move the input flow into a method that returns a `Pizza`.
-4. Add a method that displays a readable order summary.
-5. Introduce a price field and calculate totals after defining pricing rules.
+3. Allow multiple pizza orders and add each object to `orders`.
+4. Move the input flow into a method that returns a `Pizza`.
+5. Add a method that displays a readable order summary.
+6. Introduce a price field and calculate totals after defining pricing rules.
 
 These are practice ideas, not features of the current source.
 
