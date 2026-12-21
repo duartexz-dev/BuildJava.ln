@@ -22,7 +22,10 @@ When the user clearly requests one workflow, begin directly. Do not ask for info
 
 - Inspect the current repository tree, Git status/diff, and relevant files before editing. The current source is the truth; do not rely on remembered state.
 - Preserve unrelated user changes.
-- Never rewrite or refactor a Java exercise. Java executable statements, imports, declarations, identifiers, formatting, and behavior must remain unchanged. Only comment text may change in Java source files.
+- All Java source files must use natural English for class, method, field, and variable names; prompts; displayed messages; comments; and other text. Preserve proper names and ingredient names when they are content rather than identifiers.
+- Java study guides and educational documentation must be written in natural English, including titles, instructions, explanations, examples, and code references.
+- When enforcing this rule, make only the minimum translations or renames needed. Preserve algorithms, control flow, data structures, and program behavior. Synchronize guides, catalogue entries, README links, workflow checks, and other references affected by a rename.
+- Never refactor a Java exercise. The language rule permits minimal translations of identifiers and user-facing text, but no unrelated changes to executable code.
 - This is **not a code-bug audit**. Do not hunt for, report, or fix runtime/logic bugs, security issues, performance issues, or general code quality. A source limitation may be described in a guide only to avoid claiming behavior that does not exist.
 - Never invent features, prompts, output, validation, data, or classes. Label suggested extensions as suggestions, not existing behavior.
 - Keep documentation and Java comments in English, matching repository convention.
@@ -103,7 +106,7 @@ For every exercise, verify that JSON `id`, `name`, `step`, `difficulty`, `descri
 
 Read comments in every Java source. Check accuracy, clarity, placement, and learning value. Correct misleading or outdated comments and add a small number of didactic comments where an important concept is otherwise unexplained. Examples include `Scanner` token/line behavior, collection methods, index conversion, object construction, `this`, arrays, random bounds, and loop control when present in the source.
 
-Only comment text may change in Java files. Do not add, remove, or alter executable statements, imports, declarations, identifiers, formatting, or logic. Avoid repetitive line-by-line narration.
+Only comment text may be improved freely. Minimal translations of identifiers and user-facing text to English are permitted when required by the repository language rule. Do not otherwise add, remove, or alter executable statements, imports, declarations, formatting, or logic. Avoid repetitive line-by-line narration.
 
 ### 4. Scope boundary: consistency, not bug hunting
 

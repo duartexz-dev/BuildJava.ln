@@ -210,8 +210,8 @@
     "markdownPath": "projects/md/SimpleSystemArray.md"
   },
   {
-    "id": "MarketEstoque",
-    "name": "MarketEstoque",
+    "id": "MarketInventory",
+    "name": "MarketInventory",
     "step": 14,
     "difficulty": "Beginner",
     "description": "Count zero-valued stock entries in a fixed array, then search for a requested quantity and print each matching index.",
@@ -223,7 +223,7 @@
       "Array indexes",
       "Scanner"
     ],
-    "javaPath": "projects/Beginner/MarketEstoque.java",
-    "markdownPath": "projects/md/MarketEstoque.md"
+    "javaPath": "projects/Beginner/MarketInventory.java",
+    "markdownPath": "projects/md/MarketInventory.md"
   }
 ]

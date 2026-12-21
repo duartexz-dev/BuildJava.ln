@@ -23,27 +23,27 @@ public class DeveloperProfile {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Hello user , enter your name:");
+        System.out.println("Hello, user. Enter your name:");
         String name = scanner.nextLine();
 
-        System.out.println("Now enter your favorite programming laguage");
+        System.out.println("Now enter your favorite programming language:");
         String favoriteLanguage = scanner.nextLine();
 
-        System.out.println("if you have a project , write true , but you no have write false:");
-        String respost = scanner.nextLine();
+        System.out.println("Do you have a project? Enter true or false:");
+        String hasMoreProjects = scanner.nextLine();
 
         developerProfile profile = new developerProfile(name, favoriteLanguage);
 
         // Repeat while the answer is "true", ignoring differences in letter case.
-        while (respost.equalsIgnoreCase("true")) {
-            System.out.println("So , say a your project name :");
+        while (hasMoreProjects.equalsIgnoreCase("true")) {
+            System.out.println("Enter your project name:");
             String nameProject = scanner.nextLine();
 
             // add appends the new project name to the ArrayList.
             profile.projects.add(nameProject);
 
-            System.out.println("if you have another project , write true , but you no have write false:");
-            respost = scanner.nextLine();
+            System.out.println("Do you have another project? Enter true or false:");
+            hasMoreProjects = scanner.nextLine();
         }
         ;
         scanner.close();

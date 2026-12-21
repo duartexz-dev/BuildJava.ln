@@ -43,7 +43,7 @@ The 70% indicator measures catalogue progress (14 entries out of 20). It does no
 | 11 | [MoviesSystem](./projects/Intermediate/MoviesSystem.java) | Nested classes, arrays, Random, toString | Intermediate |
 | 12 | [PizzaCenter](./projects/Intermediate/PizzaCenter.java) | Nested class, constructor, ArrayList, toString | Intermediate |
 | 13 | [SimpleSystemArray](./projects/Beginner/SimpleSystemArray.java) | Arrays, Scanner, for loops, indexes | Beginner |
-| 14 | [MarketEstoque](./projects/Beginner/MarketEstoque.java) | int array, loops, search, Scanner | Beginner |
+| 14 | [MarketInventory](./projects/Beginner/MarketInventory.java) | int array, loops, search, Scanner | Beginner |
 
 The next six exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
 
@@ -115,7 +115,7 @@ npm run check
 npm test
 ```
 
-The GitHub Actions workflow also compiles the Java exercises and runs smoke tests for selected CandidateManager and Vehicle behaviors. The checks protect catalogue integrity, guide structure, source links, the README progress count, and selected program behavior; they are not a substitute for comprehensive tests of every Java method.
+The GitHub Actions workflow also compiles the Java exercises and runs smoke tests for selected CandidateManager and Vehicle behaviors. The checks protect catalogue integrity, guide structure, source links, English-language consistency in the audited Java sources, the README progress count, and selected program behavior; they are not a substitute for comprehensive tests of every Java method.
 
 ## Repository structure
 
@@ -140,6 +140,7 @@ BuildJava.ln/
 ├── styles/
 │   └── site.css                # Landing page and project-card styles
 ├── tests/
+│   ├── java-language.test.js   # English-language and source-reference checks
 │   ├── project-data.test.js    # Catalogue and project-index checks
 │   └── study-content.test.js   # Guide structure and direct-link checks
 ├── index.html
