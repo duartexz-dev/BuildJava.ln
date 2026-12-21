@@ -213,7 +213,7 @@
     "id": "MarketEstoque",
     "name": "MarketEstoque",
     "step": 14,
-    "difficulty": "Beginner",
+    "difficulty": "Intermediate",
     "description": "Count zero-valued stock entries in a fixed array, then search for a requested quantity and print each matching index.",
     "lesson": "Traverse an integer array with enhanced and indexed for loops, count matching values, and report their zero-based positions.",
     "concepts": [
@@ -225,5 +225,23 @@
     ],
     "javaPath": "projects/Beginner/MarketEstoque.java",
     "markdownPath": "projects/md/MarketEstoque.md"
+  },
+  {
+    "id": "NumberAnalyzer",
+    "name": "NumberAnalyzer",
+    "step": 15,
+    "difficulty": "Intermediate",
+    "description": "Read ten integers, then report their sum, average, smallest value, and largest value.",
+    "lesson": "Store console input in an integer array, accumulate a total, and traverse the values to find minimum and maximum.",
+    "concepts": [
+      "int[]",
+      "Scanner",
+      "for",
+      "Enhanced for",
+      "Sum and average",
+      "Minimum and maximum"
+    ],
+    "javaPath": "projects/Beginner/NumberAnalyzer.java",
+    "markdownPath": "projects/md/NumberAnalyzer.md"
   }
 ]
