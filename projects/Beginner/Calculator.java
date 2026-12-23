@@ -17,11 +17,11 @@ public class Calculator {
         System.out.println("---------------------");
         System.out.println("Enter an operator on the next line:");
 
-        var sign = scanner.next(); // var lets Java infer the variable's type; here, sign is a String.
+        var operatorSymbol = scanner.next(); // var lets Java infer the variable's type; here, operatorSymbol is a String.
 
-        // switch checks sign and runs the matching case; break prevents the next case
+        // switch checks operatorSymbol and runs the matching case; break prevents the next case
         // from running.
-        switch (sign) {
+        switch (operatorSymbol) {
             case "+":
                 // The + operator adds the two numbers.
                 System.out.printf("Result: %d + %d = %d%n", number1, number2, number1 + number2);
@@ -42,7 +42,7 @@ public class Calculator {
                 break;
 
             default:
-                // default runs when sign does not match any supported operator.
+                // default runs when operatorSymbol does not match any supported operator.
                 System.out.println("Please enter a valid operator (+, -, /, or x).");
                 break;
         }

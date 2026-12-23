@@ -1,8 +1,8 @@
-# bulletin
+# Grade Report
 
 ## 1. Overview
 
-This program collects a student's name and grades in four subjects, calculates the arithmetic mean, and prints whether that mean reaches 60. The source file and outer class are both named `bulletin` with a lowercase initial.
+This program collects a student's name and grades in four subjects, calculates the arithmetic mean, and prints whether that mean reaches 60. The public outer class is `GradeReport`.
 
 ## 2. Learning goals
 
@@ -20,7 +20,7 @@ You should understand variables, method calls, numeric input, and `if`-style com
 
 ## 4. Project and file structure
 
-[`bulletin.java`](../Intermediate/bulletin.java) is in the `Intermediate` package. The outer class contains a nested `public static` class named `Student`. The nested class groups a name and four grades; the outer class gathers input and calculates the result.
+[`GradeReport.java`](../Intermediate/GradeReport.java) is in the `Intermediate` package. The outer class contains a nested `public static` class named `Student`. The nested class groups a name and four grades; the outer class gathers input and calculates the result.
 
 ## 5. Program execution
 
@@ -29,8 +29,8 @@ The program reads a name and four decimal grade values, creates a `Student`, set
 ## 6. Complete code walkthrough
 
 1. `package Intermediate;` declares the package. `Scanner` is imported to read keyboard input.
-2. `public class bulletin` declares the outer program class. Its lowercase name matches the filename, although Java convention normally uses `Bulletin`.
-3. `public static class Student` defines a nested class. `static` lets `main` construct it without first creating a `bulletin` object.
+2. `public class GradeReport` declares the outer program class. Its name matches the filename.
+3. `public static class Student` defines a nested class. `static` lets `main` construct it without first creating a `GradeReport` object.
 4. The `Student` fields hold the student's name and four grades. They have package-private access because no access modifier is written. Each grade uses the wrapper type `Double`.
 5. The constructor accepts all five values. Each `this.field = parameter` assignment stores a parameter in the new object; `this` refers to that object.
 6. `main` creates a `Scanner`, reads the name with `nextLine()`, and reads each grade with `nextDouble()`. The initial prompt requests values from 10 to 100, but the program does not enforce that range.
@@ -51,11 +51,11 @@ The program reads a name and four decimal grade values, creates a `Student`, set
 ## 8. Example execution
 
 ```text
-Hello! Please enter your name. Grades must be between 10 and 100:Jordan Lee
-Please enter your grade in Portuguese:80
-Please enter your grade in Math:70
-Please enter your grade in English:90
-Please enter your grade in History:60
+Hello! Enter your name. Grades should be between 10 and 100:Jordan Lee
+Enter your Portuguese grade:80
+Enter your math grade:70
+Enter your English grade:90
+Enter your history grade:60
 Congratulations! Your average grade is 75.0
 ```
 
@@ -80,4 +80,4 @@ The values total 300, and dividing by four gives an average of 75.
 
 The exercise combines object construction and numeric calculation. The average is compared with an inclusive threshold of 60, but the stated grade range is not validated by the program.
 
-Source: [`bulletin.java`](../Intermediate/bulletin.java).
+Source: [`GradeReport.java`](../Intermediate/GradeReport.java).

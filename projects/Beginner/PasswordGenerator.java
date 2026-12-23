@@ -1,21 +1,22 @@
 import java.util.Random;
 import java.util.Scanner;
 
-public class SecretyPassword {
+public class PasswordGenerator {
 
-    public static class GeneratePassword {
-        int QtdNumbers;
+    public static class GeneratedPassword {
+        int requestedLength;
         String password = "";
 
-        public GeneratePassword(int QtdNumbers) {
+        public GeneratedPassword(int passwordLength) {
             Scanner scanner = new Scanner(System.in);
             Random random = new Random();
 
             int[] numbers = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
             do {
+                // nextInt(bound) selects a valid array index from 0 to bound - 1.
                 password += numbers[random.nextInt(numbers.length)];
-            } while (password.length() < QtdNumbers);
+            } while (password.length() < passwordLength);
 
             scanner.close();
 
@@ -32,11 +33,11 @@ public class SecretyPassword {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Quantos caracteris a sua senha irá ter?");
-        int qtd = scanner.nextInt();
+        System.out.println("How many characters should the password contain?");
+        int passwordLength = scanner.nextInt();
 
-        GeneratePassword password = new GeneratePassword(qtd);
-        System.out.println(password);
+        GeneratedPassword generatedPassword = new GeneratedPassword(passwordLength);
+        System.out.println(generatedPassword);
 
         scanner.close();
     }

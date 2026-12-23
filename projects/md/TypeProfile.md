@@ -34,7 +34,7 @@ The program prompts for a name, age, height in feet, driving status, and the fir
 5. The name prompt is followed by `scanner.nextLine()`. A `String` stores text through the end of that line, including spaces in a full name.
 6. The age prompt is followed by `nextInt()`, which parses the next integer token into an `int`.
 7. `nextDouble()` reads the height into a `double`, a type that can represent a fractional number.
-8. `nextBoolean()` reads the word `true` or `false` into a `boolean`.
+8. `nextBoolean()` reads the word `true` or `false` into a `boolean` named `canDrive`.
 9. `scanner.next().charAt(0)` first reads one whitespace-delimited token as a `String`, then selects the character at index zero. The variable `firstLetter` has type `char`.
 10. Each `printf` call uses `%s` as a general text placeholder and `\n` to add a line break. The values are inserted in the order they appear in the argument list. `%s` can display these values, though type-specific formats such as `%d`, `%f`, `%b`, and `%c` can make intent clearer.
 11. `scanner.close()` closes the reader and its underlying `System.in` stream. This is fine when this standalone program is finished reading input.
@@ -64,7 +64,7 @@ M
 ----------Maya Chen----------
 Age : 21
 Height : 5.6
-Drive : false
+Can drive: false
 First letter of name : M
 ```
 

@@ -24,7 +24,7 @@ The program is in the default package in [`SimpleSystemArray.java`](../Beginner/
 
 ## 5. Program execution
 
-Java starts in `main` and creates a scanner plus a `String` array with room for three names. A first `for` loop prints `"Write a name"` and uses `nextLine()` to read one name for each array position. The program then prints `"Loading..."` and `"Names:"`. A second `for` loop traverses every array position and prints each name. Finally, the scanner closes.
+Java starts in `main` and creates a scanner plus a `String` array with room for three names. A first `for` loop prints `"Enter a name:"` and uses `nextLine()` to read one name for each array position. The program then prints `"Loading..."` and `"Names:"`. A second `for` loop traverses every array position and prints each name. Finally, the scanner closes.
 
 ## 6. Complete code walkthrough
 
@@ -33,12 +33,12 @@ Java starts in `main` and creates a scanner plus a `String` array with room for 
 3. `public static void main(String[] args)` is the entry point.
 4. `new Scanner(System.in)` creates a reader for keyboard input.
 5. `String[] names = new String[3];` creates an array of three `String` references. The initial value of every element is `null` until the first loop assigns names.
-6. `for (int Counter = 0; Counter < names.length; Counter++)` starts with index `0`, repeats while the index is below the array length, and adds `1` after each iteration.
-7. `System.out.println("Write a name");` prints a prompt before reading.
-8. `names[Counter] = scanner.nextLine();` reads an entire line and assigns it to the array element at the current index.
+6. `for (int nameIndex = 0; nameIndex < names.length; nameIndex++)` starts with index `0`, repeats while the index is below the array length, and adds `1` after each iteration.
+7. `System.out.println("Enter a name:");` prints a prompt before reading.
+8. `names[nameIndex] = scanner.nextLine();` reads an entire line and assigns it to the array element at the current index.
 9. `System.out.println("Loading...")` and `System.out.println("Names:")` display status text before the results.
-10. `for (int Counter2 = 0; Counter2 < names.length; Counter2++)` traverses the same array positions from `0` through `2`.
-11. `System.out.printf("%s \n", names[Counter2]);` prints the string at the current index. `%s` is the string placeholder and `\n` starts a new line.
+10. A second `for` loop uses `nameIndex` to traverse the same array positions from `0` through `2`.
+11. `System.out.printf("%s \n", names[nameIndex]);` prints the string at the current index. `%s` is the string placeholder and `\n` starts a new line.
 12. `scanner.close()` closes the scanner after the input loop has ended.
 
 The comments in the source explain the array's fixed purpose and the result-loop traversal.
@@ -57,11 +57,11 @@ The comments in the source explain the array's fixed purpose and the result-loop
 One possible run:
 
 ```text
-Write a name
+Enter a name:
 Ana
-Write a name
+Enter a name:
 Bruno
-Write a name
+Enter a name:
 Carla
 Loading...
 Names:

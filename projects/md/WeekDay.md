@@ -32,8 +32,8 @@ The program creates a scanner, prints a prompt, reads one integer, and compares 
 3. `main` is the program entry point.
 4. `new Scanner(System.in)` prepares to read keyboard input.
 5. The prompt explains that the program expects a number from 1 to 7.
-6. `scanner.nextInt()` reads one integer token into `number`. Non-integer input causes an input-mismatch exception.
-7. `switch (number)` checks the value. Each `case` label is an exact integer alternative: `1` prints Monday, `2` Tuesday, continuing through `7` Sunday.
+6. `scanner.nextInt()` reads one integer token into `dayNumber`. Non-integer input causes an input-mismatch exception.
+7. `switch (dayNumber)` checks the value. Each `case` label is an exact integer alternative: `1` prints Monday, `2` Tuesday, continuing through `7` Sunday.
 8. Each `break` exits the switch after printing its day. Without a `break` in a traditional switch, execution could continue into following case bodies.
 9. `default` handles any integer not matched by a case, including values below 1 or above 7. Its `break` ends the switch.
 10. `scanner.close()` closes the input reader.

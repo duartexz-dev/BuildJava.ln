@@ -33,20 +33,20 @@ Java starts in `main` and creates a scanner, an integer array with ten positions
 3. `public static void main(String[] args)` is the program entry point.
 4. `new Scanner(System.in)` creates a reader for keyboard input.
 5. `int[] numbers = new int[10];` creates ten integer positions, indexed from `0` to `9`.
-6. `double soma = 0;` initializes a running total. Its name means "sum."
-7. `for (int counter = 0; counter < numbers.length; counter++)` visits each position. The prompt `"Write a aleatory number : "` is printed during every iteration.
-8. `numbers[counter] = scanner.nextInt();` reads an integer and stores it at the current index. `soma += numbers[counter];` adds that value to the running total.
-9. `double numeralAverage = soma / numbers.length;` divides the total by ten. The result is a `double`, so an average can include a fractional part.
-10. `int smallestNumber = numbers[0];` and `int biggestNumber = numbers[0];` use the first entered value as the starting comparison value for both extremes.
-11. `for (int number : numbers)` visits each array value without using an index. The first `if` replaces `smallestNumber` when it finds a lower value; the second replaces `biggestNumber` when it finds a higher value.
-12. Four `println` calls display the sum, average, largest value, and smallest value. Their labels are `"Plus: "`, `"Numeral Averege: "`, `"Biggest number: "`, and `"Smallest number: "`.
+6. `double sum = 0;` initializes a running total.
+7. `for (int counter = 0; counter < numbers.length; counter++)` visits each position. The prompt `"Enter an integer:"` is printed during every iteration.
+8. `numbers[counter] = scanner.nextInt();` reads an integer and stores it at the current index. `sum += numbers[counter];` adds that value to the running total.
+9. `double average = sum / numbers.length;` divides the total by ten. The result is a `double`, so an average can include a fractional part.
+10. `int smallestNumber = numbers[0];` and `int largestNumber = numbers[0];` use the first entered value as the starting comparison value for both extremes.
+11. `for (int number : numbers)` visits each array value without using an index. The first `if` replaces `smallestNumber` when it finds a lower value; the second replaces `largestNumber` when it finds a higher value.
+12. Four `println` calls display the sum, average, largest value, and smallest value. Their labels are `"Sum: "`, `"Average: "`, `"Largest number: "`, and `"Smallest number: "`.
 13. `scanner.close()` closes the scanner after all input and output are complete.
 
 ## 7. Key Java concepts in context
 
 - **Fixed-size arrays** keep the ten entered integers together in `numbers`.
 - **Zero-based indexes** mean the first value is stored at `numbers[0]`, while `numbers.length` is `10`.
-- **Accumulation** uses `soma += numbers[counter]` to build a total as values are read.
+- **Accumulation** uses `sum += numbers[counter]` to build a total as values are read.
 - **Average calculation** divides the total by the number of array positions.
 - **Enhanced `for` loops** provide each stored value directly when its index is not needed.
 - **Minimum and maximum tracking** starts with a real array value and updates it when a smaller or larger value is found.
@@ -57,13 +57,13 @@ Java starts in `main` and creates a scanner, an integer array with ten positions
 For the inputs `-4`, `5`, `12`, `0`, `9`, `3`, `7`, `-1`, `8`, and `2`, the program prints:
 
 ```text
-Plus: 41.0
-Numeral Averege: 4.1
-Biggest number: 12
+Sum: 41.0
+Average: 4.1
+Largest number: 12
 Smallest number: -4
 ```
 
-The prompt `"Write a aleatory number : "` appears once before each of the ten inputs.
+The prompt `"Enter an integer:"` appears once before each of the ten inputs.
 
 ## 9. Limitations and common mistakes
 
@@ -71,7 +71,6 @@ The prompt `"Write a aleatory number : "` appears once before each of the ten in
 - `nextInt()` expects integer input. The source does not handle non-integer input.
 - The sum is stored in a `double`, so its printed form includes a decimal part even when the total is mathematically whole.
 - The enhanced `for` loop reads each value but does not expose its array index.
-- The source uses its existing prompt and output spelling; the guide quotes those strings as written.
 
 ## 10. Practice and extensions
 

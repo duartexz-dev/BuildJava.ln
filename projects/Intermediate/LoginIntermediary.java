@@ -15,7 +15,7 @@ public class LoginIntermediary {
         while (attempts < 3 && !validLogin) {
             System.out.print("Enter your email:");
             String email = scanner.nextLine();
-            System.out.print("And your password:");
+            System.out.print("Enter your password:");
             String password = scanner.nextLine();
 
             attempts++;
@@ -26,7 +26,7 @@ public class LoginIntermediary {
 
             // The ternary operator selects the success or failure message.
             String result = validLogin
-                    ? "Login sucessful"
+                    ? "Login successful"
                     : "Invalid email or password.";
 
             System.out.println(result);
@@ -35,9 +35,9 @@ public class LoginIntermediary {
 
         // ! reverses the boolean; this checks whether all attempts were used without a
         // match.
-        boolean attmeptsLost = attempts == 3 && !validLogin;
-        String resultAttempts = attmeptsLost
-                ? "Attempts is lost , try again after"
+        boolean attemptsExhausted = attempts == 3 && !validLogin;
+        String resultAttempts = attemptsExhausted
+                ? "You have used all attempts. Please try again later."
                 : "";
 
         System.out.println(resultAttempts);

@@ -2,7 +2,7 @@ package Intermediate;
 
 import java.util.Scanner;
 
-public class bulletin {
+public class GradeReport {
     public static class Student {
         // These fields store the data that belongs to one student object.
         String name;
@@ -27,16 +27,16 @@ public class bulletin {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Hello! Please enter your name. Grades must be between 10 and 100:");
+        System.out.print("Hello! Enter your name. Grades should be between 10 and 100:");
         String name = scanner.nextLine();
 
-        System.out.print("Please enter your grade in Portuguese:");
+        System.out.print("Enter your Portuguese grade:");
         Double portugueseGrade = scanner.nextDouble();
-        System.out.print("Please enter your grade in Math:");
+        System.out.print("Enter your math grade:");
         Double mathGrade = scanner.nextDouble();
-        System.out.print("Please enter your grade in English:");
+        System.out.print("Enter your English grade:");
         Double englishGrade = scanner.nextDouble();
-        System.out.print("Please enter your grade in History:");
+        System.out.print("Enter your history grade:");
         Double historyGrade = scanner.nextDouble();
 
         // new creates a Student object and passes its data to the constructor.

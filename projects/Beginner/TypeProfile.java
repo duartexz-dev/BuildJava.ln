@@ -12,7 +12,7 @@ public class TypeProfile {
         System.out.println("Please enter your height in feet:");
         double heightInFeet = scanner.nextDouble(); // A double stores numbers with decimal places.
         System.out.println("Do you drive? Enter true or false:");
-        boolean drive = scanner.nextBoolean(); // A boolean stores either true or false.
+        boolean canDrive = scanner.nextBoolean(); // A boolean stores either true or false.
         System.out.println("Finally, enter the first letter of your name:");
         char firstLetter = scanner.next().charAt(0); // A char stores a single character.
 
@@ -20,7 +20,7 @@ public class TypeProfile {
         System.out.printf("----------%s----------\n", name);
         System.out.printf("Age : %s\n", age);
         System.out.printf("Height : %s \n", heightInFeet);
-        System.out.printf("Drive : %s\n", drive);
+        System.out.printf("Can drive: %s\n", canDrive);
         System.out.printf("First letter of name : %s \n", firstLetter);
         scanner.close();
 

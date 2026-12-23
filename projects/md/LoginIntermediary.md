@@ -35,8 +35,8 @@ The program sets its practice credentials, initializes an attempt counter and a 
 5. `nextLine()` reads the email and password as full lines, preserving spaces if entered.
 6. `attempts++` counts the current try after both inputs have been read.
 7. `email.equals(CORRECT_EMAIL) && password.equals(CORRECT_PASSWORD)` compares string contents. Both comparisons must be true for `validLogin` to become true. The comparison is case-sensitive.
-8. The ternary expression `validLogin ? "Login sucessful" : "Invalid email or password."` selects the success string when the condition is true, otherwise the failure string. `System.out.println(result)` displays it.
-9. After the loop, `attempts == 3 && !validLogin` is true only when all three attempts were used and none succeeded. That result selects the message `"Attempts is lost , try again after"` or an empty string.
+8. The ternary expression `validLogin ? "Login successful" : "Invalid email or password."` selects the success string when the condition is true, otherwise the failure string. `System.out.println(result)` displays it.
+9. After the loop, `attempts == 3 && !validLogin` is true only when all three attempts were used and none succeeded. That result selects the message `"You have used all attempts. Please try again later."` or an empty string.
 10. The final `println` always runs, so a successful login prints an additional blank line because the selected string is empty.
 11. `scanner.close()` ends input use.
 
@@ -56,8 +56,8 @@ The credentials in the source are `bananaSplit@gmail.com` and `12345678910`. One
 
 ```text
 Enter your email:bananaSplit@gmail.com
-And your password:12345678910
-Login sucessful
+Enter your password:12345678910
+Login successful
 ```
 
 After this output, the program prints a blank line and ends. The credentials are shown here because they are literal practice values in the source, not private account credentials.

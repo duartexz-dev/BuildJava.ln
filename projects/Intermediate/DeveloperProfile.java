@@ -5,17 +5,17 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 public class DeveloperProfile {
-    public static class developerProfile {
+    public static class DeveloperProfileData {
         // ArrayList<String> stores a resizable list of project names.
         String name;
-        String FavoriteLanguage;
+        String favoriteLanguage;
         ArrayList<String> projects;
 
-        public developerProfile(String name, String favoriteLanguage) {
+        public DeveloperProfileData(String name, String favoriteLanguage) {
             this.name = name;
             // Create an empty list for the profile's projects.
             this.projects = new ArrayList<>();
-            this.FavoriteLanguage = favoriteLanguage;
+            this.favoriteLanguage = favoriteLanguage;
 
         }
     }
@@ -23,27 +23,27 @@ public class DeveloperProfile {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Hello user , enter your name:");
+        System.out.println("Hello! Enter your name:");
         String name = scanner.nextLine();
 
-        System.out.println("Now enter your favorite programming laguage");
+        System.out.println("Now enter your favorite programming language:");
         String favoriteLanguage = scanner.nextLine();
 
-        System.out.println("if you have a project , write true , but you no have write false:");
-        String respost = scanner.nextLine();
+        System.out.println("Do you have a project? Enter true or false:");
+        String response = scanner.nextLine();
 
-        developerProfile profile = new developerProfile(name, favoriteLanguage);
+        DeveloperProfileData profile = new DeveloperProfileData(name, favoriteLanguage);
 
         // Repeat while the answer is "true", ignoring differences in letter case.
-        while (respost.equalsIgnoreCase("true")) {
-            System.out.println("So , say a your project name :");
-            String nameProject = scanner.nextLine();
+        while (response.equalsIgnoreCase("true")) {
+            System.out.println("Enter a project name:");
+            String projectName = scanner.nextLine();
 
             // add appends the new project name to the ArrayList.
-            profile.projects.add(nameProject);
+            profile.projects.add(projectName);
 
-            System.out.println("if you have another project , write true , but you no have write false:");
-            respost = scanner.nextLine();
+            System.out.println("Do you have another project? Enter true or false:");
+            response = scanner.nextLine();
         }
         ;
         scanner.close();
@@ -52,7 +52,7 @@ public class DeveloperProfile {
         System.out.println("       YOUR DEVELOPER PROFILE");
         System.out.println("================================");
 
-        System.out.printf("name:%s \n", name);
+        System.out.printf("Name: %s \n", name);
         System.out.printf("Projects[%s]:\n", profile.projects.size());
 
         // The enhanced for loop visits each stored project once.
@@ -60,6 +60,6 @@ public class DeveloperProfile {
             System.out.printf(" - %s \n", project);
         }
 
-        System.out.printf("Favorite Language : %s \n", profile.FavoriteLanguage);
+        System.out.printf("Favorite language: %s \n", profile.favoriteLanguage);
     }
 }

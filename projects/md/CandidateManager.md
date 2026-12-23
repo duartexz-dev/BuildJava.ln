@@ -26,7 +26,7 @@ The `candidates` variable refers to an `ArrayList<String>` initialized with twen
 
 1. `main` creates the scanner and initializes the list with `Arrays.asList(...)`.
 2. A `do-while` loop displays the menu at least once.
-3. `nextInt()` reads the selected option; `nextLine()` consumes the remainder of that input line.
+3. `nextInt()` reads the selected menu option into `menuOption`; `nextLine()` consumes the remainder of that input line.
 4. `switch` executes the selected operation.
 5. The program asks whether to continue and stores the boolean answer.
 6. When `shouldContinue` is false, the loop ends and the scanner closes.
@@ -47,11 +47,11 @@ The `candidates` variable refers to an `ArrayList<String>` initialized with twen
 
 ### 6.4 Reading a menu option
 
-`nextInt()` reads the menu number. The following `nextLine()` consumes the rest of that line, allowing later `nextLine()` calls in cases 1 and 3 to read full names.
+`nextInt()` reads the menu number into `menuOption`. The following `nextLine()` consumes the rest of that line, allowing later `nextLine()` calls in cases 1 and 3 to read full names.
 
 ### 6.5 Selecting an operation
 
-`switch (option)` routes options 1–5 to add, list, search, remove, and count. Option 0 asks whether to continue. `default` reports an unsupported option and sets the loop flag to true. Each `break` exits its switch case, not the surrounding loop.
+`switch (menuOption)` routes options 1–5 to add, list, search, remove, and count. Option 0 asks whether to continue. `default` reports an unsupported option and sets the loop flag to true. Each `break` exits its switch case, not the surrounding loop.
 
 ### 6.6 Adding and listing
 
@@ -59,7 +59,7 @@ Case 1 reads a full name and appends it with `candidates.add(name)`. Case 2 chec
 
 ### 6.7 Searching
 
-Case 3 reads a name and checks `contains(nameSearch)`. If it exists, `indexOf(nameSearch)` returns the first matching zero-based index. Matching is exact and case-sensitive.
+Case 3 reads a name into `searchName` and checks `contains(searchName)`. If it exists, `indexOf(searchName)` returns the first matching zero-based index. Matching is exact and case-sensitive.
 
 ### 6.8 Removing by position
 

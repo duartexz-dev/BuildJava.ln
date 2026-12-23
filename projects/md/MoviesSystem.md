@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-`MoviesSystem` is a console exercise for a small cinema ticket flow. It asks for a customer's name and a movie title. When the title exactly matches one of the names stored in an array, the program randomly selects a ticket price and a seat, creates a `ticket` object, and prints its text representation.
+`MoviesSystem` is a console exercise for a small cinema ticket flow. It asks for a customer's name and a movie title. When the title exactly matches one of the names stored in an array, the program randomly selects a ticket price and a seat, creates a `Ticket` object, and prints its text representation.
 
 ## 2. Learning goals
 
@@ -22,7 +22,7 @@ You should know how to declare variables, read console input with `Scanner`, cre
 
 ## 4. Project and file structure
 
-The source is [`MoviesSystem.java`](../Intermediate/MoviesSystem.java), inside the `Intermediate` package. The public class `MoviesSystem` contains `main` and a static nested class named `ticket`.
+The source is [`MoviesSystem.java`](../Intermediate/MoviesSystem.java), inside the `Intermediate` package. The public class `MoviesSystem` contains `main` and a static nested class named `Ticket`.
 
 The nested class stores four strings: the customer's name, selected seat, movie title, and formatted ticket price. Its constructor receives those values, and its overridden `toString()` method combines them into a multi-line string.
 
@@ -33,9 +33,9 @@ The `main` method contains the input flow and the available movie, price, seat-l
 1. Java starts in `MoviesSystem.main()`.
 2. The program creates a `Random` object and arrays for ticket prices, seat letters, and seat numbers.
 3. It opens a `Scanner`, creates an array of allowed movie titles, and asks for the customer's name and movie title.
-4. `Arrays.asList(movies).contains(nameMovie)` checks whether the entered title exactly matches one of the array values.
+4. `Arrays.asList(movies).contains(movieTitle)` checks whether the entered title exactly matches one of the array values.
 5. When the title is present, the `while` body selects a random price, a random seat letter, and a random seat number.
-6. The two seat parts are concatenated, then passed with the other values to the `ticket` constructor.
+6. The two seat parts are concatenated, then passed with the other values to the `Ticket` constructor.
 7. `System.out.println(ticket)` prints the string returned by the overridden `toString()` method. The `break` ends the loop after that one ticket.
 8. The scanner is closed after the loop.
 
@@ -51,24 +51,22 @@ If the movie title does not match an array entry, the loop body is skipped. The 
 - `Arrays` provides `asList(...)`, which allows the array values to be checked with the `List` method `contains(...)`.
 - `Random` generates indexes used to select prices and seat parts.
 
-### 6.2 Declaring the nested ticket class
+### 6.2 Declaring the nested `Ticket` class
 
-`public static class ticket` declares a nested class inside `MoviesSystem`. The `static` modifier means this nested class can be instantiated from the static `main` method without first creating a `MoviesSystem` object.
+`public static class Ticket` declares a nested class inside `MoviesSystem`. The `static` modifier means this nested class can be instantiated from the static `main` method without first creating a `MoviesSystem` object.
 
 Its fields are all `String` values:
 
-- `name` stores the customer's name.
+- `customerName` stores the customer's name.
 - `seatNumber` stores the combined seat label, such as `A3`.
-- `nameMovie` stores the selected movie title.
+- `movieTitle` stores the selected movie title.
 - `ticketPrice` stores a price string, including its currency symbol.
-
-The lowercase class name `ticket` matches the current source. Java convention normally uses an uppercase initial for class names, but this guide preserves the source's actual identifier.
 
 ### 6.3 Initializing a ticket with the constructor
 
-`public ticket(String name, String seatNumber, String nameMovie, String ticketPrice)` is the constructor. It receives four arguments in a defined order and assigns them to the matching fields.
+`public Ticket(String customerName, String seatNumber, String movieTitle, String ticketPrice)` is the constructor. It receives four arguments in a defined order and assigns them to the matching fields.
 
-Statements such as `this.name = name;` distinguish the field belonging to the new object (`this.name`) from the constructor parameter (`name`). The same pattern initializes the seat, movie, and price fields.
+Statements such as `this.customerName = customerName;` distinguish the field belonging to the new object (`this.customerName`) from the constructor parameter (`customerName`). The same pattern initializes the seat, movie, and price fields.
 
 ### 6.4 Formatting the ticket with `toString()`
 
@@ -80,31 +78,31 @@ The method returns a string built with concatenation (`+`). The `\n` escape sequ
 
 `Random random = new Random();` creates the random-number generator.
 
-The `prices` array contains three already-formatted price strings. `CharSeats` contains five letter choices (`A`, `B`, `C`, `D`, and `F`), while `NumberSeats` contains five number strings (`1` through `5`). These arrays hold strings, so the program does not perform numeric price calculations or numeric seat arithmetic.
+The `prices` array contains three already-formatted price strings. `seatLetters` contains five letter choices (`A`, `B`, `C`, `D`, and `F`), while `seatNumbers` contains five number strings (`1` through `5`). These arrays hold strings, so the program does not perform numeric price calculations or numeric seat arithmetic.
 
 `Scanner scanner = new Scanner(System.in);` creates the console input reader. The `movies` array stores the exact movie titles accepted by the program.
 
 ### 6.6 Reading the customer's details
 
-The first prompt asks for the customer's name, which is read with `scanner.nextLine()` and stored in `nameUser`.
+The first prompt asks for the customer's name, which is read with `scanner.nextLine()` and stored in `customerName`.
 
-The second prompt asks for the movie title. A second `nextLine()` stores the full line in `nameMovie`, including spaces between words.
+The second prompt asks for the movie title. A second `nextLine()` stores the full line in `movieTitle`, including spaces between words.
 
 ### 6.7 Checking the movie title
 
-`Arrays.asList(movies)` creates a list view of the movie array. Calling `.contains(nameMovie)` checks whether the list has an equal string value.
+`Arrays.asList(movies)` creates a list view of the movie array. Calling `.contains(movieTitle)` checks whether the list has an equal string value.
 
 String matching is case-sensitive and requires the spelling to match an entry exactly. If the condition is false, the `while` body does not run. If it is true, the body begins and later reaches `break`, so the loop can issue at most one ticket in this version.
 
 ### 6.8 Selecting a random price and seat
 
-`random.nextInt(prices.length)` returns an integer from zero (inclusive) to the array length (exclusive). That value is used as an index in `prices`, producing one of the three price strings.
+`random.nextInt(prices.length)` returns an integer from zero (inclusive) to the array length (exclusive). That value is stored in `priceIndex` and used as an index in `prices`, producing one of the three price strings.
 
-The same pattern selects an index from `CharSeats` and `NumberSeats`. The statement `String Seat = CharSeatsSelected + NumberSeatsSelected;` concatenates the chosen letter and number into one seat label.
+The same pattern selects an index from `seatLetters` and `seatNumbers`. The selected values are stored in `seatLetter` and `seatNumber`; concatenating them into `seatLabel` creates one seat label.
 
 ### 6.9 Creating and printing the ticket
 
-`new ticket(nameUser, Seat, nameMovie, PriceTicket)` creates the nested ticket object and passes the four details to its constructor. The variable `ticket` stores the object reference.
+`new Ticket(customerName, seatLabel, movieTitle, ticketPrice)` creates the nested ticket object and passes the four details to its constructor. The variable `ticket` stores the object reference.
 
 `System.out.println(ticket)` prints the result of the object's overridden `toString()` method. The final `break` exits the `while` body, and `scanner.close()` closes the input reader.
 
@@ -112,29 +110,29 @@ The same pattern selects an index from `CharSeats` and `NumberSeats`. The statem
 
 | Concept | Where it appears | Why it matters |
 | --- | --- | --- |
-| Static nested class | `ticket` inside `MoviesSystem` | Groups ticket data while allowing creation from static `main`. |
-| Fields and constructor | The four ticket fields and `ticket(...)` | Store related values together in one object. |
-| `this` | `this.name = name` | Distinguishes an object field from a parameter. |
+| Static nested class | `Ticket` inside `MoviesSystem` | Groups ticket data while allowing creation from static `main`. |
+| Fields and constructor | The four ticket fields and `Ticket(...)` | Store related values together in one object. |
+| `this` | `this.customerName = customerName` | Distinguishes an object field from a parameter. |
 | Method overriding | `toString()` | Controls the text printed for a ticket object. |
-| Arrays | `prices`, `CharSeats`, `NumberSeats`, and `movies` | Store fixed sets of choices. |
+| Arrays | `prices`, `seatLetters`, `seatNumbers`, and `movies` | Store fixed sets of choices. |
 | Random bounds | `random.nextInt(array.length)` | Produces an index that fits the selected array. |
 | `Arrays.asList` and `contains` | Movie-title condition | Checks whether the entered string matches an allowed title. |
-| String concatenation | `CharSeatsSelected + NumberSeatsSelected` | Combines the seat letter and number into one label. |
+| String concatenation | `seatLetter + seatNumber` | Combines the seat letter and number into one label. |
 
 ## 8. Example execution
 
 The seat and price are random, so their values can differ between runs. One possible interaction is:
 
 ```text
-Movie is wrinting your name:
+First, enter your name:
 Maya Chen
-Now you need write the movie you wanna watch:
+Now enter the movie title:
 The Maze Runner
 
 Name:Maya Chen
  Movie:The Maze Runner
  Seat:B4
- Ticket Price:25,00$
+ Ticket Price:$25.00
 ```
 
 The example shows the structure of the ticket output. The actual prompts include the decorative borders printed by the source, and the selected seat and price are not predictable in advance.
@@ -154,7 +152,7 @@ The example shows the structure of the ticket output. The actual prompts include
 2. Let the customer choose another movie after receiving a ticket.
 3. Store prices as numeric values and format them only when displaying the ticket.
 4. Add a collection of occupied seats and avoid selecting a seat that is already reserved.
-5. Rename the nested class to `Ticket` and update its constructor call consistently.
+5. Add a check that rejects a seat already selected during the current run.
 
 ## 11. Summary and source
 

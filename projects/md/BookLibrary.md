@@ -1,8 +1,8 @@
-# library
+# Book Library
 
 ## 1. Overview
 
-The `library` program builds a simple in-memory list of book titles. It asks for at least one title, displays the growing list, and repeats while the user answers `true`.
+The `BookLibrary` program builds a simple in-memory list of book titles. It asks for at least one title, displays the growing list, and repeats while the user answers `true`.
 
 ## 2. Learning goals
 
@@ -20,7 +20,7 @@ You should know how to declare variables, call methods, and read console input. 
 
 ## 4. Project and file structure
 
-[`library.java`](../Intermediate/library.java) belongs to the `Intermediate` package. It imports `ArrayList` for the book list and `Scanner` for input. Its class name is lowercase, matching the filename but differing from the usual Java convention of capitalizing class names.
+[`BookLibrary.java`](../Intermediate/BookLibrary.java) belongs to the `Intermediate` package. It imports `ArrayList` for the book list and `Scanner` for input.
 
 ## 5. Program execution
 
@@ -31,13 +31,13 @@ The program creates an empty list and a scanner, then enters a `do-while` loop. 
 1. The package declaration places the class in `Intermediate`; the imports provide the list and input classes.
 2. `ArrayList<String> books = new ArrayList<>();` creates an empty list of strings. The `<>` lets Java infer the type argument from the declaration.
 3. `new Scanner(System.in)` prepares to read console input.
-4. `Boolean AddAgain = false` initializes the loop-control value. `Boolean` is the object wrapper for primitive `boolean`; the variable name uses an uppercase initial, which is unusual for a local variable.
+4. `Boolean shouldAddAnother = false` initializes the loop-control value. `Boolean` is the object wrapper for primitive `boolean`.
 5. The `do` block starts before its condition is tested, guaranteeing that at least one book title is requested.
-6. `scanner.nextLine()` reads the complete title line. `books.add(nameBook)` appends that title to the end of the list.
+6. `scanner.nextLine()` reads the complete title line. `books.add(bookTitle)` appends that title to the end of the list.
 7. `printf("Current library: %s\n", books)` displays the list. When an `ArrayList` is formatted with `%s`, its string representation shows the elements in brackets.
-8. `scanner.nextBoolean()` reads a `true` or `false` token. It does not consume the rest of the line, so `scanner.nextLine()` consumes the pending line break before the next iteration tries to read another title.
-9. `while (AddAgain == true)` repeats when the answer is true. Comparing a `Boolean` with a primitive boolean unboxes the wrapper. A primitive `boolean` and `while (AddAgain)` would be simpler here.
-10. After the loop, `if (AddAgain == false)` prints the list a second time. Since the loop exits only when the condition is false, this check is redundant for normal input.
+8. `shouldAddAnother = scanner.nextBoolean()` reads a `true` or `false` token. It does not consume the rest of the line, so `scanner.nextLine()` consumes the pending line break before the next iteration tries to read another title.
+9. `while (shouldAddAnother == true)` repeats when the answer is true. Comparing a `Boolean` with a primitive boolean unboxes the wrapper. A primitive `boolean` and `while (shouldAddAnother)` would be simpler here.
+10. After the loop, `if (shouldAddAnother == false)` prints the list a second time. Since the loop exits only when the condition is false, this check is redundant for normal input.
 11. `scanner.close()` closes the scanner and its underlying input stream.
 
 ## 7. Key Java concepts in context
@@ -51,13 +51,13 @@ The program creates an empty list and a scanner, then enters a `do-while` loop. 
 ## 8. Example execution
 
 ```text
-Hello, user. Add a book by typing its title below.
+Hello! Enter a book title below.
 Book title: The Hobbit
 Current library: [The Hobbit]
 Would you like to add another? (Type true for yes or false for no.)
 
 true
-Hello, user. Add a book by typing its title below.
+Hello! Enter a book title below.
 Book title: Dune
 Current library: [The Hobbit, Dune]
 Would you like to add another? (Type true for yes or false for no.)
@@ -87,4 +87,4 @@ The final list is printed once inside the final iteration and again after the lo
 
 This exercise uses an `ArrayList`, line input, boolean input, and a `do-while` loop. Its key input detail is consuming the line break after `nextBoolean()` before the next title is read.
 
-Source: [`library.java`](../Intermediate/library.java).
+Source: [`BookLibrary.java`](../Intermediate/BookLibrary.java).

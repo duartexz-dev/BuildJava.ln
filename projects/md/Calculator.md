@@ -33,8 +33,8 @@ Java starts at `main`. The program creates a scanner, asks for two integers, dis
 3. `public static void main(String[] args)` is the entry point. `public` makes it callable by the Java launcher, `static` means it belongs to the class, and `void` means it returns no value.
 4. `new Scanner(System.in)` creates a reader for keyboard input.
 5. Each `System.out.println` displays a prompt. `nextInt()` reads the next integer token into `number1` or `number2`. If the input is not an integer, `Scanner` throws an input-mismatch exception.
-6. `var sign = scanner.next();` reads the operator as a token. Java infers that `sign` is a `String`; `var` does not mean the value has no type. Local-variable type inference with `var` is available starting with Java 10.
-7. `switch (sign)` compares the string with each `case`. The `+`, `-`, and `/` cases use the corresponding integer operators. The `"x"` case is the user's multiplication choice, but the calculation itself uses `*`.
+6. `var operatorSymbol = scanner.next();` reads the operator as a token. Java infers that `operatorSymbol` is a `String`; `var` does not mean the value has no type. Local-variable type inference with `var` is available starting with Java 10.
+7. `switch (operatorSymbol)` compares the string with each `case`. The `+`, `-`, and `/` cases use the corresponding integer operators. The `"x"` case is the user's multiplication choice, but the calculation itself uses `*`.
 8. Each case prints a formatted expression. In `printf`, `%d` is an integer placeholder and `%n` starts a platform-appropriate new line. `break` exits the switch so another case does not run.
 9. Integer division in `/` discards the fractional part: for example, `7 / 2` produces `3`.
 10. `default` runs when no case matches, and its `break` ends the switch.
@@ -45,7 +45,7 @@ The comments beside `var` and `switch` explain those choices in the source; they
 ## 7. Key Java concepts in context
 
 - **Local variables** such as `number1` exist while `main` runs.
-- **Type inference with `var`** lets the compiler infer `String` from `scanner.next()`. The type remains fixed.
+- **Type inference with `var`** lets the compiler infer `String` for `operatorSymbol` from `scanner.next()`. The type remains fixed.
 - **Switch selection** is useful when one value has several exact alternatives.
 - **Integer arithmetic** keeps the result an integer. It does not automatically produce a decimal quotient.
 - **Formatted output** combines explanatory text and calculated values in one line.

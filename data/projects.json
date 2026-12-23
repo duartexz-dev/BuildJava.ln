@@ -46,7 +46,7 @@
   },
   {
     "id": "JoKenPo",
-    "name": "JoKenPo",
+    "name": "Rock, Paper, Scissors",
     "step": 4,
     "difficulty": "Beginner",
     "description": "Play Rock, Paper, Scissors against a random computer choice and keep the round scores.",
@@ -56,8 +56,8 @@
       "Loops",
       "Conditions"
     ],
-    "javaPath": "projects/Beginner/JoKenPo.java",
-    "markdownPath": "projects/md/JoKenPo.md"
+    "javaPath": "projects/Beginner/RockPaperScissors.java",
+    "markdownPath": "projects/md/RockPaperScissors.md"
   },
   {
     "id": "LoginIntermediary",
@@ -76,7 +76,7 @@
   },
   {
     "id": "bulletin",
-    "name": "bulletin",
+    "name": "Grade Report",
     "step": 6,
     "difficulty": "Intermediate",
     "description": "Group a student's name and subject grades in an object, calculate the average, and report the result.",
@@ -86,8 +86,8 @@
       "Objects",
       "Average"
     ],
-    "javaPath": "projects/Intermediate/bulletin.java",
-    "markdownPath": "projects/md/bulletin.md"
+    "javaPath": "projects/Intermediate/GradeReport.java",
+    "markdownPath": "projects/md/GradeReport.md"
   },
   {
     "id": "Vehicle",
@@ -124,7 +124,7 @@
   },
   {
     "id": "library",
-    "name": "library",
+    "name": "Book Library",
     "step": 9,
     "difficulty": "Intermediate",
     "description": "Create a book list by repeatedly adding titles to an ArrayList and printing the collection.",
@@ -134,8 +134,8 @@
       "add()",
       "Iteration"
     ],
-    "javaPath": "projects/Intermediate/library.java",
-    "markdownPath": "projects/md/library.md"
+    "javaPath": "projects/Intermediate/BookLibrary.java",
+    "markdownPath": "projects/md/BookLibrary.md"
   },
   {
     "id": "CandidateManager",
@@ -211,7 +211,7 @@
   },
   {
     "id": "MarketEstoque",
-    "name": "MarketEstoque",
+    "name": "Market Stock",
     "step": 14,
     "difficulty": "Intermediate",
     "description": "Count zero-valued stock entries in a fixed array, then search for a requested quantity and print each matching index.",
@@ -223,8 +223,8 @@
       "Array indexes",
       "Scanner"
     ],
-    "javaPath": "projects/Beginner/MarketEstoque.java",
-    "markdownPath": "projects/md/MarketEstoque.md"
+    "javaPath": "projects/Beginner/MarketStock.java",
+    "markdownPath": "projects/md/MarketStock.md"
   },
   {
     "id": "NumberAnalyzer",
@@ -243,5 +243,25 @@
     ],
     "javaPath": "projects/Beginner/NumberAnalyzer.java",
     "markdownPath": "projects/md/NumberAnalyzer.md"
+  },
+  {
+    "id": "MarketSystem",
+    "name": "Market System",
+    "step": 16,
+    "difficulty": "Intermediate",
+    "description": "Manage an in-memory product list through a console menu that adds, removes, counts, and replaces products.",
+    "lesson": "Practice ArrayList operations, switch selection, do-while repetition, Scanner input, and zero-based indexes.",
+    "concepts": [
+      "ArrayList<String>",
+      "add()",
+      "remove()",
+      "set()",
+      "switch",
+      "do-while",
+      "Scanner",
+      "List indexes"
+    ],
+    "javaPath": "projects/Intermediate/MarketSystem.java",
+    "markdownPath": "projects/md/MarketSystem.md"
   }
 ]

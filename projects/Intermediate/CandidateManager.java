@@ -27,10 +27,11 @@ public class CandidateManager {
             System.out.println("[5] Show the total number of candidates");
             System.out.println("[0] Exit");
             System.out.println("Choose an option:");
-            int option = scanner.nextInt();
+            int menuOption = scanner.nextInt();
+            // Consume the rest of the option line before reading full names with nextLine().
             scanner.nextLine();
 
-            switch (option) {
+            switch (menuOption) {
                 case 1:
                     System.out.print("Enter the candidate's name: ");
                     String name = scanner.nextLine();
@@ -59,10 +60,10 @@ public class CandidateManager {
 
                 case 3:
                     System.out.print("Enter the candidate's name to search: ");
-                    String nameSearch = scanner.nextLine();
-                    if (candidates.contains(nameSearch)) {
-                        int position = candidates.indexOf(nameSearch);
-                        System.out.printf("- %s [index %s]%n", nameSearch, position);
+                    String searchName = scanner.nextLine();
+                    if (candidates.contains(searchName)) {
+                        int position = candidates.indexOf(searchName);
+                        System.out.printf("- %s [index %s]%n", searchName, position);
                     } else {
                         System.out.println("Candidate not found.");
                     }
@@ -83,15 +84,16 @@ public class CandidateManager {
                     int candidateNumber = scanner.nextInt();
 
                     if (candidateNumber > candidates.size()) {
-                        System.out.println("You choose a inválid number .");
+                        System.out.println("You entered an invalid number.");
 
                         System.out.println("Would you like to choose another option? Enter true or false:");
                         shouldContinue = scanner.nextBoolean();
                         break;
                     }
 
+                    // The menu displays positions from 1, but ArrayList indexes start at 0.
                     int candidatePosition = candidateNumber - 1;
-                    String nameRemoved = candidates.get(candidatePosition);
+                    String removedName = candidates.get(candidatePosition);
                     candidates.remove(candidatePosition);
 
                     for (int remainingIndex = 0; remainingIndex < candidates.size(); remainingIndex++) {
@@ -99,7 +101,7 @@ public class CandidateManager {
 
                     }
 
-                    System.out.printf("Removed: %s \n", nameRemoved);
+                    System.out.printf("Removed: %s \n", removedName);
 
                     System.out.println("Would you like to choose another option? Enter true or false:");
                     shouldContinue = scanner.nextBoolean();

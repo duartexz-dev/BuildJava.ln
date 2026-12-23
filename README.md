@@ -1,52 +1,53 @@
 # BuildJava.ln
 
 ![Java](https://img.shields.io/badge/Java-learning%20repository-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Exercises](https://img.shields.io/badge/exercises-15%2F20-315B48?style=flat-square)
+![Exercises](https://img.shields.io/badge/exercises-16%2F20-315B48?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
 **A personal Java learning journey built around 20 practical exercises, original code, and detailed study guides.**
 
 [Open the website](https://duartexz-dev.github.io/BuildJava.ln/) · [GitHub](https://github.com/duartexz-dev) · [Instagram](https://www.instagram.com/duarteeo.dev/) · [YouTube](https://www.youtube.com/@duarteeo-dev)
 
-![BuildJava.ln progress: 15 of 20 Java exercises currently catalogued (75%)](./assets/progress.svg)
+![BuildJava.ln progress: 16 of 20 Java exercises currently catalogued (80%)](./assets/progress.svg)
 
 ## The idea
 
 BuildJava.ln was created to turn learning Java into a practical, visible process. Instead of keeping notes disconnected from code or following tutorials without building anything, the repository brings each exercise, its original Java implementation, and its explanation together.
 
-The goal is to develop **20 Java exercises**, gradually moving from language fundamentals toward object-oriented programming, collections, and small console applications. The repository currently contains **15 exercises**. The other **5 are still ahead** and will be added as the learning journey progresses.
+The goal is to develop **20 Java exercises**, gradually moving from language fundamentals toward object-oriented programming, collections, and small console applications. The repository currently contains **16 exercises**. The other **4 are still ahead** and will be added as the learning journey progresses.
 
 This is a learning record, not a collection of finished or production-ready applications. The code is allowed to show the stage at which it was written, and each guide explains the implementation that actually exists.
 
 ## Progress
 
-- **15 exercises currently catalogued**
-- **5 more exercises planned**
+- **16 exercises currently catalogued**
+- **4 more exercises planned**
 - **20 exercises in the overall learning goal**
 
-The 75% indicator measures catalogue progress (15 entries out of 20). It does not claim that every exercise is mastered or that the project is finished.
+The 80% indicator measures catalogue progress (16 entries out of 20). It does not claim that every exercise is mastered or that the project is finished.
 
-## The 15 current exercises
+## The 16 current exercises
 
 | # | Exercise | Main concepts | Level |
 | --- | --- | --- | --- |
 | 01 | [TypeProfile](./projects/Beginner/TypeProfile.java) | Data types, Scanner, formatted output | Beginner |
 | 02 | [WeekDay](./projects/Beginner/WeekDay.java) | switch, selection, input | Beginner |
 | 03 | [Calculator](./projects/Beginner/Calculator.java) | Arithmetic, operators, switch | Beginner |
-| 04 | [JoKenPo](./projects/Beginner/JoKenPo.java) | Random, conditions, loops | Beginner |
+| 04 | [Rock, Paper, Scissors](./projects/Beginner/RockPaperScissors.java) | Random, conditions, loops | Beginner |
 | 05 | [LoginIntermediary](./projects/Intermediate/LoginIntermediary.java) | String comparison, boolean logic, while | Beginner |
-| 06 | [bulletin](./projects/Intermediate/bulletin.java) | Classes, objects, constructors | Intermediate |
+| 06 | [Grade Report](./projects/Intermediate/GradeReport.java) | Classes, objects, constructors | Intermediate |
 | 07 | [Vehicle](./projects/Intermediate/Vehicle.java) | Nested class, constructor, this, printf | Intermediate |
 | 08 | [DeveloperProfile](./projects/Intermediate/DeveloperProfile.java) | Objects, ArrayList, enhanced for | Intermediate |
-| 09 | [library](./projects/Intermediate/library.java) | ArrayList, input loop | Intermediate |
+| 09 | [Book Library](./projects/Intermediate/BookLibrary.java) | ArrayList, input loop | Intermediate |
 | 10 | [CandidateManager](./projects/Intermediate/CandidateManager.java) | ArrayList, switch, do-while, indexes | Intermediate |
 | 11 | [MoviesSystem](./projects/Intermediate/MoviesSystem.java) | Nested classes, arrays, Random, toString | Intermediate |
 | 12 | [PizzaCenter](./projects/Intermediate/PizzaCenter.java) | Nested class, constructor, ArrayList, toString | Intermediate |
-| 13 | [SimpleSystemArray](./projects/Beginner/SimpleSystemArray.java) | Arrays, Scanner, for loops, indexes | Beginner |
-| 14 | [MarketEstoque](./projects/Beginner/MarketEstoque.java) | int array, loops, search, Scanner | Intermediate |
+| 13 | [SimpleSystemArray](./projects/Beginner/SimpleSystemArray.java) | Arrays, Scanner, for loops, indexes | Intermediate |
+| 14 | [Market Stock](./projects/Beginner/MarketStock.java) | int array, loops, search, Scanner | Intermediate |
 | 15 | [NumberAnalyzer](./projects/Beginner/NumberAnalyzer.java) | Arrays, loops, average, minimum and maximum | Intermediate |
+| 16 | [Market System](./projects/Intermediate/MarketSystem.java) | ArrayList, switch, do-while, indexes | Intermediate |
 
-The next five exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
+The next four exercises have not been registered yet. They will be defined as the learning sequence develops rather than listed as projects that do not exist.
 
 ## How each exercise works
 
@@ -128,7 +129,7 @@ BuildJava.ln/
 │   └── workflows/
 │       └── pages.yml           # Node checks, Java compilation, and deployment
 ├── assets/
-│   └── progress.svg            # README progress bar (15 of 20)
+│   └── progress.svg            # README progress bar (16 of 20)
 ├── data/
 │   └── projects.json           # Canonical project catalogue
 ├── js/
@@ -168,7 +169,7 @@ Difficulty labels are based on the Java concepts demonstrated by each exercise, 
 - Every registered exercise has one source file, one study guide, and one catalogue entry.
 - The README and progress graphic reflect the real catalogue, not hypothetical projects.
 - Explanations follow the actual implementation, including its limitations.
-- The remaining five exercises will be added as they are developed.
+- The remaining four exercises will be added as they are developed.
 
 ## License
 

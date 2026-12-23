@@ -20,9 +20,9 @@ You should know variables, method calls, console input, and classes with `main`.
 
 ## 4. Project and file structure
 
-The source is [`Vehicle.java`](../Intermediate/Vehicle.java), in the `Intermediate` package. Public class `Vehicle` contains `main` and a static nested class named `vehicle` (lowercase, matching the source).
+The source is [`Vehicle.java`](../Intermediate/Vehicle.java), in the `Intermediate` package. Public class `Vehicle` contains `main` and a static nested class named `VehicleDetails`.
 
-The nested class stores `name`, `horses`, `mark`, `color`, and `year`. These fields have package-private access because they declare no access modifier. Its constructor assigns the five values. The class does not override `toString()`.
+The nested class stores `name`, `horsepower`, `brand`, `color`, and `year`. These fields have package-private access because they declare no access modifier. Its constructor assigns the five values. The class does not override `toString()`.
 
 ## 5. Program execution
 
@@ -31,7 +31,7 @@ The nested class stores `name`, `horses`, `mark`, `color`, and `year`. These fie
 3. It reads the vehicle name as a full line.
 4. It reads horsepower with `nextInt()` and consumes that line's remainder.
 5. It reads brand and color as full lines.
-6. It creates a `vehicle` object with the five local values.
+6. It creates a `VehicleDetails` object with the five local values.
 7. It prints a formatted summary, then prints the object reference.
 8. It closes the scanner.
 
@@ -41,13 +41,13 @@ The nested class stores `name`, `horses`, `mark`, `color`, and `year`. These fie
 
 `package Intermediate;` declares the package. `import java.util.Scanner;` makes the console-input class available by its short name.
 
-### 6.2 The nested `vehicle` class
+### 6.2 The nested `VehicleDetails` class
 
-`public static class vehicle` declares a nested class. `static` allows `main` to instantiate it without first creating a `Vehicle` object. Its fields are three `String` values (`name`, `mark`, `color`) and two `int` values (`horses`, `year`).
+`public static class VehicleDetails` declares a nested class. `static` allows `main` to instantiate it without first creating a `Vehicle` object. Its fields are three `String` values (`name`, `brand`, `color`) and two `int` values (`horsepower`, `year`).
 
 ### 6.3 Constructor and `this`
 
-`public vehicle(String name, String mark, String color, int horses, int year)` receives five values. An assignment such as `this.name = name` stores the parameter in the object's field: `this.name` is the field, while `name` is the constructor parameter.
+`public VehicleDetails(String name, String brand, String color, int horsepower, int year)` receives five values. An assignment such as `this.name = name` stores the parameter in the object's field: `this.name` is the field, while `name` is the constructor parameter.
 
 ### 6.4 Reading input
 
@@ -55,19 +55,19 @@ The nested class stores `name`, `horses`, `mark`, `color`, and `year`. These fie
 
 ### 6.5 Creating and printing the object
 
-`new vehicle(nameVehicle, markVehicle, colorVehicle, horsesPotence, yearVehicle)` creates the nested object and calls its constructor. The `printf` call uses `%s` for text, `%d` for integers, and `%n` for line breaks. The formatted summary is built in `main`, not by the object.
+`new VehicleDetails(vehicleName, vehicleBrand, vehicleColor, horsepower, vehicleYear)` creates the nested object and calls its constructor. The `printf` call uses `%s` for text, `%d` for integers, and `%n` for line breaks. The formatted summary is built in `main`, not by the object.
 
-`System.out.println(vehicle)` prints the object reference. Since the nested class has no custom `toString()`, Java uses the default implementation inherited from `Object`; it does not print the five field values. `scanner.close()` closes the input reader.
+`System.out.println(vehicleDetails)` prints the object reference. Since the nested class has no custom `toString()`, Java uses the default implementation inherited from `Object`; it does not print the five field values. `scanner.close()` closes the input reader.
 
 ## 7. Key Java concepts in context
 
 | Concept | Example | Purpose |
 | --- | --- | --- |
-| Nested class | `vehicle` inside `Vehicle` | Groups vehicle data. |
-| Fields | `name`, `horses`, `mark`, `color`, `year` | Store object data. |
-| Constructor | `vehicle(...)` | Initializes the fields. |
+| Nested class | `VehicleDetails` inside `Vehicle` | Groups vehicle data. |
+| Fields | `name`, `horsepower`, `brand`, `color`, `year` | Store object data. |
+| Constructor | `VehicleDetails(...)` | Initializes the fields. |
 | `this` | `this.name = name` | Distinguishes field and parameter. |
-| Object creation | `new vehicle(...)` | Creates an instance. |
+| Object creation | `new VehicleDetails(...)` | Creates an instance. |
 | `Scanner` | `nextInt()` / `nextLine()` | Reads numbers and full lines. |
 | `printf` | `System.out.printf(...)` | Prints a labeled summary. |
 
@@ -88,7 +88,7 @@ The formatted summary is:
 ```text
 Vehicle: Civic
 Year: 2020
-Horse power: 155
+Horsepower: 155
 Brand: Honda
 Vehicle color: Silver
 ```
@@ -113,6 +113,6 @@ A second line prints the default object representation; its identity-style porti
 
 ## 11. Summary and source
 
-`Vehicle` collects five values, passes them to a nested `vehicle` object's constructor, and prints a formatted summary. The key distinction is between local input variables in `main` and fields stored in the object.
+`Vehicle` collects five values, passes them to a nested `VehicleDetails` object's constructor, and prints a formatted summary. The key distinction is between local input variables in `main` and fields stored in the object.
 
 Source: [`Vehicle.java`](../Intermediate/Vehicle.java).
