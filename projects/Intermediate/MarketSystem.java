@@ -30,15 +30,25 @@ public class MarketSystem {
                     shouldContinue = scanner.nextBoolean();
                     break;
                 case 2:
-                    System.out.println("Enter the index of the product you want to remove:");
-                    for (int productIndex = 0; productIndex < products.size(); productIndex++) {
-                        System.out.printf("%s - %s\n", productIndex, products.get(productIndex));
-                    }
-                    int productIndexToRemove = scanner.nextInt();
-                    products.remove(productIndexToRemove);
-                    System.out.println("Current product list:");
-                    for (int productIndex = 0; productIndex < products.size(); productIndex++) {
-                        System.out.printf("%s = %s\n", productIndex + 1, products.get(productIndex));
+                    if (products.size() == 0) {
+                        System.out.println("Number of products: " + products.size());
+                        System.out.println("You can´t remove more products.");
+                        System.out.println("Would you like to choose another option? Enter true or false:");
+                        scanner.nextLine();
+                        shouldContinue = scanner.nextBoolean();
+                    } else {
+                        System.out.println("Enter the index of the product you want to remove:");
+                        for (int productIndex = 0; productIndex < products.size(); productIndex++) {
+                            System.out.printf("%s - %s\n", productIndex, products.get(productIndex));
+                        }
+                        int productIndexToRemove = scanner.nextInt();
+                        products.remove(productIndexToRemove);
+                        System.out.println("Current product list:");
+                        for (int productIndex = 0; productIndex < products.size(); productIndex++) {
+                            System.out.printf("%s = %s\n", productIndex + 1, products.get(productIndex));
+                        }
+                        System.out.println("Would you like to choose another option? Enter true or false:");
+                        shouldContinue = scanner.nextBoolean();
                     }
                     break;
                 case 3:
