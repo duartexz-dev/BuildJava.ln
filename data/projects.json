@@ -263,5 +263,24 @@
     ],
     "javaPath": "projects/Intermediate/MarketSystem.java",
     "markdownPath": "projects/md/MarketSystem.md"
+  },
+  {
+    "id": "PasswordGenerator",
+    "name": "Password Generator",
+    "step": 17,
+    "difficulty": "Intermediate",
+    "description": "Generate a numeric string by repeatedly selecting values from a fixed array until the requested length is reached or exceeded.",
+    "lesson": "Use a nested class, constructor, Random, array indexing, a do-while loop, and toString() to create and print a generated value.",
+    "concepts": [
+      "Nested classes",
+      "Constructors",
+      "Random",
+      "int[]",
+      "Array indexes",
+      "do-while",
+      "toString()"
+    ],
+    "javaPath": "projects/Beginner/PasswordGenerator.java",
+    "markdownPath": "projects/md/PasswordGenerator.md"
   }
 ]
