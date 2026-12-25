@@ -18,7 +18,9 @@ When the user does not clearly select a workflow, show these options in Brazilia
 1. **Adicionar projeto** — register a new Java exercise, create its study guide, update the canonical JSON catalogue, and synchronize the website and progress information. Write the Java source and all project-related educational content in English from the start.
 2. **Revisar projetos** — inspect every registered Java exercise, its JSON entry, Markdown guide, and educational source comments. Correct Portuguese or mixed-language content in the selected project scope using the smallest safe language changes.
 
-__REMOVE_END__
+## Rules for every workflow
+
+English is mandatory for every Java project workflow; do not ask whether to enable translation. Start the selected workflow directly and ask only for information that is genuinely missing from the repository or conversation.
 
 - Inspect the current repository tree, Git status/diff, and relevant files before editing. The current source is the truth; never rely on remembered repository state.
 - Preserve unrelated user changes. Do not overwrite or revert work outside the selected workflow.
@@ -67,7 +69,7 @@ Correct grammar, spelling, punctuation, capitalization, and awkward phrasing in 
 
 ### English-language verification
 
-After translating, search the selected project scope for remaining Portuguese natural-language strings, comments, and identifiers. Distinguish legitimate exceptions (for example, proper names, required external values, and machine-dependent strings) from missed translations. Check grammar and terminology consistency across the source, guide, catalogue, and examples.
+After applying language corrections, search the selected project scope for remaining Portuguese natural-language strings, comments, and identifiers. Distinguish legitimate exceptions (for example, proper names, required external values, and machine-dependent strings) from missed translations. Check grammar and terminology consistency across the source, guide, catalogue, and examples.
 
 Before finishing, inspect the diff to confirm that English-language corrections changed only language-related content and necessary references/paths. No algorithm, control flow, data structure, validation rule, or program behavior may be changed as part of translation.
 
