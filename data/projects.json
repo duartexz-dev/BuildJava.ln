@@ -263,5 +263,21 @@
     ],
     "javaPath": "projects/Intermediate/MarketSystem.java",
     "markdownPath": "projects/md/MarketSystem.md"
+  },
+  {
+    "id": "ArithmeticCalculator",
+    "name": "Arithmetic Calculator",
+    "step": 17,
+    "difficulty": "Beginner",
+    "description": "Read an operator and two whole numbers, then print the selected arithmetic result.",
+    "lesson": "Practice Scanner input, method parameters, integer arithmetic, and switch selection.",
+    "concepts": [
+      "Scanner",
+      "Methods",
+      "int arithmetic",
+      "switch"
+    ],
+    "javaPath": "projects/Intermediate/ArithmeticCalculator.java",
+    "markdownPath": "projects/md/ArithmeticCalculator.md"
   }
 ]
