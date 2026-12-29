@@ -1,3 +1,5 @@
+package Beginner;
+
 import java.util.Scanner;
 
 public class SimpleSystemArray {

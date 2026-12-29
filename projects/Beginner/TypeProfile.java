@@ -1,3 +1,4 @@
+package Beginner;
 
 import java.util.Scanner;
 
