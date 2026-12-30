@@ -126,4 +126,4 @@ This exercise combines a nested class, constructor initialization, array indexin
 
 - Source file: [PasswordGenerator.java](../Beginner/PasswordGenerator.java)
 - Compile: `javac -d out projects/Beginner/PasswordGenerator.java`
-- Run: `java -cp out PasswordGenerator`
+- Run: `java -cp out Beginner.PasswordGenerator`

@@ -265,9 +265,25 @@
     "markdownPath": "projects/md/MarketSystem.md"
   },
   {
+    "id": "ArithmeticCalculator",
+    "name": "Arithmetic Calculator",
+    "step": 17,
+    "difficulty": "Beginner",
+    "description": "Read an operator and two whole numbers, then print the selected arithmetic result.",
+    "lesson": "Practice Scanner input, method parameters, integer arithmetic, and switch selection.",
+    "concepts": [
+      "Scanner",
+      "Methods",
+      "int arithmetic",
+      "switch"
+    ],
+    "javaPath": "projects/Intermediate/ArithmeticCalculator.java",
+    "markdownPath": "projects/md/ArithmeticCalculator.md"
+  },
+  {
     "id": "PasswordGenerator",
     "name": "Password Generator",
-    "step": 17,
+    "step": 18,
     "difficulty": "Intermediate",
     "description": "Generate a numeric string by repeatedly selecting values from a fixed array until the requested length is reached or exceeded.",
     "lesson": "Use a nested class, constructor, Random, array indexing, a do-while loop, and toString() to create and print a generated value.",
