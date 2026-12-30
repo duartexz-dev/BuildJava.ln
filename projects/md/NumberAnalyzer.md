@@ -20,7 +20,7 @@ You should understand integer variables, arithmetic, `if` statements, and `for` 
 
 ## 4. Project and file structure
 
-The program is in the default package in [`NumberAnalyzer.java`](../Beginner/NumberAnalyzer.java). It imports `java.util.Scanner` and contains one public class, `NumberAnalyzer`, with a `main` method. It does not use any other project classes.
+The program is in the `Beginner` package in [`NumberAnalyzer.java`](../Beginner/NumberAnalyzer.java). It imports `java.util.Scanner` and contains one public class, `NumberAnalyzer`, with a `main` method. It does not use any other project classes.
 
 ## 5. Program execution
 

@@ -20,7 +20,7 @@ You should understand variables, `if`/`else`, and basic comparisons. An **array*
 
 ## 4. Project and file structure
 
-The standalone `RockPaperScissors` class is in the default package in [`RockPaperScissors.java`](../Beginner/RockPaperScissors.java). It imports `Random` for the computer's choice and `Scanner` for keyboard input. No other project class is required.
+The standalone `RockPaperScissors` class is in the `Beginner` package in [`RockPaperScissors.java`](../Beginner/RockPaperScissors.java). It imports `Random` for the computer's choice and `Scanner` for keyboard input. No other project class is required.
 
 ## 5. Program execution
 

@@ -20,7 +20,7 @@ You should know how to declare integer variables, use `if` statements, read cons
 
 ## 4. Project and file structure
 
-The program is in the default package in [`MarketStock.java`](../Beginner/MarketStock.java). It imports `java.util.Scanner` and contains one public class, `MarketStock`, with a `main` method. It does not use any other project classes.
+The program is in the `Beginner` package in [`MarketStock.java`](../Beginner/MarketStock.java). It imports `java.util.Scanner` and contains one public class, `MarketStock`, with a `main` method. It does not use any other project classes.
 
 ## 5. Program execution
 

@@ -32,7 +32,7 @@ public class MarketSystem {
                 case 2:
                     if (products.size() == 0) {
                         System.out.println("Number of products: " + products.size());
-                        System.out.println("You can´t remove more products.");
+                        System.out.println("You can't remove more products.");
                         System.out.println("Would you like to choose another option? Enter true or false:");
                         scanner.nextLine();
                         shouldContinue = scanner.nextBoolean();

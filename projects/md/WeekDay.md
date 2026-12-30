@@ -19,7 +19,7 @@ You should know how to declare an integer and call a method. A **branch** is a p
 
 ## 4. Project and file structure
 
-The class is in the default package in [`WeekDay.java`](../Beginner/WeekDay.java). It imports `Scanner` and has one `main` method; it uses no other project classes.
+The class is in the `Beginner` package in [`WeekDay.java`](../Beginner/WeekDay.java). It imports `Scanner` and has one `main` method; it uses no other project classes.
 
 ## 5. Program execution
 
