@@ -1,11 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 import { projects } from "../js/project-data.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+function collectRepositoryFiles(directory, extension) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const absolutePath = resolve(directory, entry.name);
+    if (entry.isDirectory()) return collectRepositoryFiles(absolutePath, extension);
+    return entry.isFile() && entry.name.endsWith(extension)
+      ? [relative(root, absolutePath).split(sep).join("/")]
+      : [];
+  }).sort();
+}
+
 
 test("the project catalogue has unique IDs and a continuous sequence", () => {
   assert.ok(projects.length > 0);
@@ -75,9 +86,23 @@ test("the README progress graphic matches the current catalogue size", () => {
   const svg = readFileSync(resolve(root, "assets/progress.svg"), "utf8");
 
   assert.ok(readme.includes("./assets/progress.svg"));
+  assert.equal((readme.match(/^\| \d{2} \| \[/gm) ?? []).length, projects.length);
   assert.ok(readme.includes(`**${projects.length} exercises currently catalogued**`));
   assert.ok(svg.includes(`>${percentage}%</text>`));
   assert.ok(svg.includes(`width="${filledWidth}"`));
   assert.ok(svg.includes(`${projects.length} current Java exercises`));
   assert.ok(svg.includes(`Learning roadmap target: ${target}`));
+});
+
+
+test("every Java source and study guide is registered exactly once", () => {
+  const sourceFiles = collectRepositoryFiles(resolve(root, "projects"), ".java");
+  const guideFiles = collectRepositoryFiles(resolve(root, "projects", "md"), ".md");
+  const catalogSources = projects.map((project) => project.javaPath).sort();
+  const catalogGuides = projects.map((project) => project.markdownPath).sort();
+
+  assert.deepEqual(catalogSources, sourceFiles);
+  assert.deepEqual(catalogGuides, guideFiles);
+  assert.equal(new Set(catalogSources).size, catalogSources.length);
+  assert.equal(new Set(catalogGuides).size, catalogGuides.length);
 });
