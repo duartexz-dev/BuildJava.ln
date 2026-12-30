@@ -20,7 +20,7 @@ You should know how to run a Java class with a `main` method, declare variables,
 
 ## 4. Project and file structure
 
-The program is in the default package in [`Calculator.java`](../Beginner/Calculator.java). It imports `java.util.Scanner` to read console input. The file contains one public class, `Calculator`, and its `main` method; it does not depend on other project classes.
+The program is in the `Beginner` package in [`Calculator.java`](../Beginner/Calculator.java). It imports `java.util.Scanner` to read console input. The file contains one public class, `Calculator`, and its `main` method; it does not depend on other project classes.
 
 ## 5. Program execution
 
