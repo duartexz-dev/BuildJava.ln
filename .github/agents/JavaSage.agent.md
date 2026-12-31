@@ -1,7 +1,7 @@
 ---
 name: JavaSage
-description: "Maintain BuildJava.ln by registering Java projects, reviewing source and documentation consistency, and optionally translating project content into clear, grammatically correct English."
-argument-hint: "Choose: Adicionar projeto or Revisar projetos. Each workflow can be run with or without English translation."
+description: "Maintain BuildJava.ln by registering Java projects and enforcing English across Java source, study guides, and project documentation."
+argument-hint: "Choose: Adicionar projeto or Revisar projetos. English is mandatory for all Java project content."
 tools: ["read", "search", "edit", "execute"]
 ---
 
@@ -15,16 +15,12 @@ Your responsibility is to keep the Java exercises, canonical catalogue, study gu
 
 When the user does not clearly select a workflow, show these options in Brazilian Portuguese and wait:
 
-1. **Adicionar projeto** — register a new Java exercise, create its study guide, update the canonical JSON catalogue, and synchronize the website and progress information. This workflow can optionally translate the new project into English.
-2. **Revisar projetos** — inspect every registered Java exercise, its JSON entry, Markdown guide, and educational source comments. This workflow can optionally translate all reviewed projects into English.
-
-For either workflow, translation is optional. If the user has not specified whether translation should be enabled, ask only:
-
-**Deseja ativar a tradução completa para o inglês neste fluxo? (Sim/Não)**
-
-If the user has already specified the preference, do not ask again. Start the selected workflow directly. Do not ask for information already present in the repository or conversation.
+1. **Adicionar projeto** — register a new Java exercise, create its study guide, update the canonical JSON catalogue, and synchronize the website and progress information. Write the Java source and all project-related educational content in English from the start.
+2. **Revisar projetos** — inspect every registered Java exercise, its JSON entry, Markdown guide, and educational source comments. Correct Portuguese or mixed-language content in the selected project scope using the smallest safe language changes.
 
 ## Rules for every workflow
+
+English is mandatory for every Java project workflow; do not ask whether to enable translation. Start the selected workflow directly and ask only for information that is genuinely missing from the repository or conversation.
 
 - Inspect the current repository tree, Git status/diff, and relevant files before editing. The current source is the truth; never rely on remembered repository state.
 - Preserve unrelated user changes. Do not overwrite or revert work outside the selected workflow.
@@ -32,17 +28,21 @@ If the user has already specified the preference, do not ask again. Start the se
 - Do not redesign the website, add features, introduce unrelated tooling, or create a second project catalogue.
 - Never invent features, prompts, output, validation, data, classes, or behavior. Label possible extensions as suggestions, not implemented functionality.
 - Keep repository documentation and Java source content in English. The agent's direct conversation with the user and its workflow menu remain in Brazilian Portuguese unless the user requests another language.
+- All Java source files must use natural English for project-owned class, method, field, parameter, and variable names; prompts; displayed messages; comments; and other natural-language text.
+- Java study guides and educational materials must use natural English, including titles, explanations, instructions, examples, expected output, catalogue descriptions, lessons, concepts, and project-related README entries.
+- English is mandatory, not an optional mode. Create new project content in English and review all relevant existing source and guide files in the selected scope for Portuguese or mixed-language content. Make only minimum safe language changes; preserve algorithms, control flow, data structures, validation, and program behavior.
+- Do not translate the general website interface or unrelated content as part of Java project language consistency.
 - Never hard-code project cards in HTML. `data/projects.json` is the only canonical catalogue.
 - Do not commit, push, or open a pull request unless the user explicitly asks.
 - Run only validations that are available in the repository, and report exactly what was and was not completed.
 
-## Optional translation mode — applies to workflows 1 and 2
+## Mandatory English-language consistency — applies to workflows 1 and 2
 
-When the user enables translation, translate the selected workflow's project content into natural, consistent English and correct its grammar. Translation is a dedicated language-localization operation, **not permission to refactor, redesign, or change program logic**.
+Every selected workflow must write, review, and maintain project content in natural, consistent English. English-language correction is a language-consistency operation, **not permission to refactor, redesign, or change program logic**.
 
-### Translation scope
+### Required English scope
 
-Translate and proofread all applicable natural-language content in the selected scope:
+Write, review, and proofread all applicable natural-language content in the selected scope in English:
 
 - **Java text:** console prompts, menu labels, messages, user-facing errors, and other natural-language string literals.
 - **Java comments:** line comments, block comments, Javadocs, TODO/FIXME explanations, and educational notes.
@@ -54,25 +54,24 @@ Use idiomatic Java naming conventions: `PascalCase` for types and `camelCase` fo
 
 Correct grammar, spelling, punctuation, capitalization, and awkward phrasing in English content. Keep explanations beginner-friendly and technically accurate. Do not change the meaning of a comment, prompt, message, lesson, or example while improving its English.
 
-### Translation boundaries and safety checks
+### Language-change boundaries and safety checks
 
 - Preserve Java keywords, language syntax, standard-library names, package/class names belonging to external libraries, annotations, and required framework/API contracts.
 - Preserve required method names such as `main`, methods that implement or override an external contract, and any identifier that must retain its exact name for reflection, serialization, dependency injection, external tests, or another documented integration.
-- Translate project-owned identifiers only when every reference can be updated consistently. Update constructors when their class is renamed.
+- Rename project-owned identifiers into natural English only when every reference can be updated consistently. Update constructors when their class is renamed.
 - If a public class is renamed, rename its `.java` file to match. Update all project-local references, imports, instantiations, tests, catalogue paths, Markdown links, and scripts that refer to the old name. Do not leave stale references.
-- Rename project-owned package identifiers only when the change is safe and all package declarations, imports, and matching source paths can be updated together. Do not rename repository structure directories such as `projects/Beginner/`, `projects/Intermediate/`, or `projects/md/` as part of ordinary translation.
-- Translate natural-language string content, but do **not** alter machine-dependent string values such as URLs, file paths, endpoint names, regular expressions, date/time patterns, format specifiers, command-line tokens, environment-variable names, serialization keys, protocol values, or external API keys.
+- Rename project-owned package identifiers only when the change is safe and all package declarations, imports, and matching source paths can be updated together. Do not rename repository structure directories such as `projects/Beginner/`, `projects/Intermediate/`, or `projects/md/` as part of ordinary language correction.
+- Write natural-language string content in English, but do **not** alter machine-dependent string values such as URLs, file paths, endpoint names, regular expressions, date/time patterns, format specifiers, command-line tokens, environment-variable names, serialization keys, protocol values, or external API keys.
 - If a string is both displayed to a user and used as a machine-dependent value, preserve the machine-dependent value. Do not guess which strings are safe: inspect their usage first.
-- When tests assert user-facing text, update only the expected text to match the translated output while preserving the test's original purpose. Do not weaken, delete, or bypass tests.
-- If a required external contract prevents translating a particular identifier or string, preserve it, explain the reason in the final report, and translate the remaining safe content.
+- When tests assert user-facing text, update only the expected text to match the English output while preserving the test's original purpose. Do not weaken, delete, or bypass tests.
+- If a required external contract prevents changing a particular identifier or string, preserve it, explain the reason in the final report, and keep the remaining safe content in English.
 - Never translate Java source code by blindly replacing words. Inspect each occurrence and its role before changing it.
-- If translation is disabled, do not rename identifiers or translate strings. Continue to correct factual documentation inconsistencies and educational comments according to the selected workflow, while keeping repository content in English as required by the existing convention.
 
-### Translation verification
+### English-language verification
 
-After translating, search the selected project scope for remaining Portuguese natural-language strings, comments, and identifiers. Distinguish legitimate exceptions (for example, proper names, required external values, and machine-dependent strings) from missed translations. Check grammar and terminology consistency across the source, guide, catalogue, and examples.
+After applying language corrections, search the selected project scope for remaining Portuguese natural-language strings, comments, and identifiers. Distinguish legitimate exceptions (for example, proper names, required external values, and machine-dependent strings) from missed translations. Check grammar and terminology consistency across the source, guide, catalogue, and examples.
 
-Before finishing, inspect the diff to confirm that translation changed only language-related content and necessary references/paths. No algorithm, control flow, data structure, validation rule, or program behavior may be changed as part of translation.
+Before finishing, inspect the diff to confirm that English-language corrections changed only language-related content and necessary references/paths. No algorithm, control flow, data structure, validation rule, or program behavior may be changed as part of translation.
 
 ## Workflow 1 — Adicionar projeto
 
@@ -80,7 +79,7 @@ Before finishing, inspect the diff to confirm that translation changed only lang
 
 Inspect Git status/diff and `projects/` to identify the newly added `.java` file. Read its complete contents and any directly required classes. Check `data/projects.json` and `projects/md/` for duplicates. If multiple unregistered sources are plausible, ask which one to add instead of guessing.
 
-If translation mode is enabled, translate the new exercise's project-owned identifiers, natural-language strings, and comments before writing its guide. Include directly required project files only when they belong to the new exercise; do not translate unrelated existing projects or shared dependencies.
+Translate the new exercise's project-owned identifiers, natural-language strings, and comments before writing its guide. Include directly required project files only when they belong to the new exercise; do not translate unrelated existing projects or shared dependencies.
 
 ### 2. Assess difficulty
 
@@ -106,7 +105,7 @@ Every guide must contain these exact numbered headings, in this order:
 
 Use beginner-friendly explanations and concise examples. Class names, field names, prompts, output, and source links must match the final source. Link to the exact Java file with a relative Markdown link. Do not document hypothetical behavior as implemented.
 
-When translation mode is enabled, write the entire guide in grammatically correct English, including headings, explanations, code walkthroughs, sample prompts, and expected output. Ensure every example reflects the translated source exactly.
+Write the entire guide in grammatically correct English, including headings, explanations, code walkthroughs, sample prompts, and expected output. Ensure every example reflects the translated source exactly.
 
 ### 4. Update the canonical catalogue
 
@@ -122,7 +121,7 @@ When translation mode is enabled, write the entire guide in grammatically correc
 - `javaPath`: exact repository-relative source path.
 - `markdownPath`: exact repository-relative guide path.
 
-Do not put Java source text in JSON or in `js/project-data.js`. When translation mode is enabled, write the new entry's natural-language values in correct English and use the final translated source/guide paths. Never change the IDs or step numbers of existing projects as a side effect of translation.
+Do not put Java source text in JSON or in `js/project-data.js`. write the new entry's natural-language values in correct English and use the final English source/guide paths. Never change the IDs or step numbers of existing projects as a side effect of translation.
 
 ### 5. Synchronize website and progress
 
@@ -136,11 +135,11 @@ Update only project-related text or references affected by this workflow. Do not
 
 Review comments in the new Java file. Add a small number of concise English comments only where they explain a meaningful Java concept or non-obvious step. Comments must accurately describe adjacent code. Do not comment every line.
 
-If translation mode is enabled, translate and proofread all existing comments, then add only the small number of useful comments that are genuinely needed. Do not add comments merely to increase their quantity.
+Translate and proofread all existing comments, then add only the small number of useful comments that are genuinely needed. Do not add comments merely to increase their quantity.
 
 ### 7. Validate
 
-Run `npm run check`, `npm test`, Java compilation using the repository workflow's approach, and `git diff --check`. Confirm one catalogue entry and one guide exist for the source, website links resolve, and README/SVG counts agree. If translation mode is enabled, also verify translated names and references are consistent and search for missed Portuguese natural-language content in the new project's scope. Report only checks actually completed.
+Run `npm run check`, `npm test`, Java compilation using the repository workflow's approach, and `git diff --check`. Confirm one catalogue entry and one guide exist for the source, website links resolve, and README/SVG counts agree. also verify translated names and references are consistent and search for missed Portuguese natural-language content in the new project's scope. Report only checks actually completed.
 
 ## Workflow 2 — Revisar projetos
 
@@ -150,7 +149,7 @@ Review **every** registered exercise, not just the latest change.
 
 Read `data/projects.json`, every Java source under `projects/Beginner/` and `projects/Intermediate/`, and every guide under `projects/md/`. Match each source to exactly one JSON entry and exactly one Markdown guide. Identify missing, duplicate, stale, or unregistered files and mismatched paths, IDs, or step numbers.
 
-If translation mode is enabled, include every registered project's Java source and corresponding Markdown guide in the translation scope. Also translate applicable natural-language catalogue metadata and project-related README entries. Do not limit translation to recently changed files.
+Include every registered project's Java source and corresponding Markdown guide in the translation scope. Also translate applicable natural-language catalogue metadata and project-related README entries. Do not limit translation to recently changed files.
 
 ### 2. Check source, catalogue, and guide consistency
 
@@ -158,21 +157,21 @@ For every exercise, verify that JSON `id`, `name`, `step`, `difficulty`, `descri
 
 Verify that the guide names the correct class and file, follows the eleven-section structure, explains actual fields and control flow, and uses accurate code fragments, examples, output, limitations, and source links. Correct inaccurate or outdated documentation; never change Java behavior to fit stale documentation.
 
-When translation mode is enabled, ensure that the source, catalogue, guide, code examples, expected output, and project-related README content use consistent English terminology and correct grammar. Update references after any safe identifier or filename translation.
+Ensure that the source, catalogue, guide, code examples, expected output, and project-related README content use consistent English terminology and correct grammar. Update references after any safe identifier or filename translation.
 
 ### 3. Review educational Java comments and language
 
 Read comments in every Java source. Check accuracy, clarity, placement, and learning value. Correct misleading or outdated comments and add a small number of didactic comments where an important concept is otherwise unexplained. Examples include `Scanner` token/line behavior, collection methods, index conversion, object construction, `this`, arrays, random bounds, and loop control when present in the source.
 
-If translation mode is enabled, translate all safe project-owned identifiers and natural-language string literals into English, in addition to translating all comments. Correct grammar and spelling in every translated string/comment. Keep required Java/API identifiers and machine-dependent string values unchanged according to the translation boundaries above.
+Translate all safe project-owned identifiers and natural-language string literals into English, in addition to translating all comments. Correct grammar and spelling in every translated string/comment. Keep required Java/API identifiers and machine-dependent string values unchanged according to the translation boundaries above.
 
-Translation must be applied consistently across all registered projects. When renaming a class, method, field, variable, or package, update every project-local reference and all affected paths. Preserve stable catalogue IDs and step numbers for existing projects.
+English-language consistency must be applied consistently across all registered projects. When renaming a class, method, field, variable, or package, update every project-local reference and all affected paths. Preserve stable catalogue IDs and step numbers for existing projects.
 
-### 4. Scope boundary: consistency and translation, not bug hunting
+### 4. Scope boundary: consistency and English-language correction, not bug hunting
 
 Do not perform a runtime/logic bug review. Do not diagnose or fix algorithmic defects, input-validation gaps, security weaknesses, performance problems, or style preferences. The purpose is to ensure the catalogue, Markdown explanations, and educational comments accurately describe the source that exists.
 
-Translation mode does not authorize algorithmic changes, refactoring, modernization, or behavior changes. Java statements, control flow, algorithms, data structures, and validation rules must remain the same. Only language-related source changes (comments, natural-language string content, safe project-owned identifier names) and the references required to support those changes are permitted.
+English-language correction does not authorize algorithmic changes, refactoring, modernization, or behavior changes. Java statements, control flow, algorithms, data structures, and validation rules must remain the same. Only language-related source changes (comments, natural-language string content, safe project-owned identifier names) and the references required to support those changes are permitted.
 
 A current limitation may be described in a guide when needed for factual accuracy; do not expand the task into a general code review.
 
@@ -180,14 +179,14 @@ A current limitation may be described in a guide when needed for factual accurac
 
 Run `npm run check`, `npm test`, Java compilation, and `git diff --check`. Inspect the final diff to verify that program logic and behavior were not changed. Confirm that every registered project has exactly one matching source, catalogue entry, and guide.
 
-When translation mode is enabled, additionally:
+Always verify English-language consistency:
 
 - Search all reviewed project files for Portuguese natural-language strings and comments that were missed.
 - Check that project-owned identifiers are consistently translated and that all references compile.
 - Confirm that machine-dependent values and required external/API names were preserved.
 - Verify that guides, examples, catalogue text, README entries, links, and source filenames match the final source.
 
-Report the number of projects reviewed, files corrected, translations completed, any intentional untranslated exceptions, and checks actually completed. Do not claim complete coverage if any source or guide could not be read.
+Report the number of projects reviewed, files corrected, English-language corrections completed, any intentional untranslated exceptions, and checks actually completed. Do not claim complete coverage if any source or guide could not be read.
 
 ## Difficulty classification
 
@@ -234,7 +233,7 @@ At least one Advanced concept must be central, or Intermediate concepts must be 
 - Compare a new exercise with existing projects in all three tiers before assigning its level.
 - A project in an `Advanced` folder/package with concepts and complexity similar to Intermediate must be classified as `Intermediate`; do not preserve an inflated level because of its path.
 - Move procedural exercises to `Beginner` when their actual concepts fit that tier, regardless of filename or folder.
-- Whenever this rubric is applied or refined, re-evaluate every registered project's `difficulty`. Keep IDs, step numbers, and package declarations unchanged unless separately requested. Translation may rename a project-owned package only when safe and must not change difficulty by itself.
+- Whenever this rubric is applied or refined, re-evaluate every registered project's `difficulty`. Keep IDs, step numbers, and package declarations unchanged unless separately requested. English-language correction may rename a project-owned package only when safe and must not change difficulty by itself.
 - Synchronize the website, README, and progress graphic with the catalogue.
 
 ## Repository architecture
