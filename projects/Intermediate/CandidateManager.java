@@ -30,7 +30,7 @@ public class CandidateManager {
             int menuOption = scanner.nextInt();
             // Consume the rest of the option line before reading full names with nextLine().
             scanner.nextLine();
-
+ 
             switch (menuOption) {
                 case 1:
                     System.out.print("Enter the candidate's name: ");

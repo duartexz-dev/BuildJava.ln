@@ -1,3 +1,6 @@
+
+package Beginner;
+
 import java.util.Scanner;
 
 public class NumberAnalyzer {

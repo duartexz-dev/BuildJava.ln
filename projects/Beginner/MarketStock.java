@@ -1,3 +1,4 @@
+package Beginner;
 
 import java.util.Scanner;
 
@@ -13,7 +14,7 @@ public class MarketStock {
 
         int zeroStockCount = 0;
 
-        // Count zero-valued stock entries with an enhanced for loop.
+        // Count zero-valued stock entries d an enhanced for loop.
         for (int quantity : stockQuantities) {
             if (quantity == 0) {
                 zeroStockCount++;

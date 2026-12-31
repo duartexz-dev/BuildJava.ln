@@ -1,3 +1,4 @@
+package Beginner;
 
 import java.util.Scanner;
 
@@ -17,9 +18,11 @@ public class Calculator {
         System.out.println("---------------------");
         System.out.println("Enter an operator on the next line:");
 
-        var operatorSymbol = scanner.next(); // var lets Java infer the variable's type; here, operatorSymbol is a String.
+        var operatorSymbol = scanner.next(); // var lets Java infer the variable's type; here, operatorSymbol is a
+                                             // String.
 
-        // switch checks operatorSymbol and runs the matching case; break prevents the next case
+        // switch checks operatorSymbol and runs the matching case; break prevents the
+        // next case
         // from running.
         switch (operatorSymbol) {
             case "+":
